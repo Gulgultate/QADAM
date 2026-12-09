@@ -7,17 +7,17 @@
 <meta name="color-scheme" content="light dark">
 <style>
   :root {
-    --bg: #faf8f5; --surface: #ffffff; --text: #1f1c19; --muted: #6b645c;
-    --line: #e6e0d8; --accent: #b4532a; --accent-soft: #f6e6dc;
+    --bg: #f7f9fc; --surface: #ffffff; --text: #0f172a; --muted: #55607a;
+    --line: #dfe5ef; --brand: #1e3a8a; --brand-soft: #e3eafb; --on-brand: #ffffff;
   }
   [data-theme="dark"] {
-    --bg: #161412; --surface: #1f1c19; --text: #f2eee9; --muted: #a9a097;
-    --line: #36312c; --accent: #e8875c; --accent-soft: #3a2a21;
+    --bg: #0e1525; --surface: #151e33; --text: #e8edf7; --muted: #9aa6bf;
+    --line: #26324d; --brand: #8fb0ff; --brand-soft: #1e2b4d; --on-brand: #0e1525;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #161412; --surface: #1f1c19; --text: #f2eee9; --muted: #a9a097;
-      --line: #36312c; --accent: #e8875c; --accent-soft: #3a2a21;
+      --bg: #0e1525; --surface: #151e33; --text: #e8edf7; --muted: #9aa6bf;
+      --line: #26324d; --brand: #8fb0ff; --brand-soft: #1e2b4d; --on-brand: #0e1525;
     }
   }
   * { box-sizing: border-box; }
@@ -26,22 +26,25 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent); }
+  a { color: var(--brand); }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
   header { border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .logo { font-weight: 700; letter-spacing: .08em; color: var(--text); text-decoration: none; }
-  .theme-btn { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; width: 40px; height: 40px; cursor: pointer; font-size: 18px; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+  .logo { font-weight: 800; letter-spacing: .08em; color: var(--brand); text-decoration: none; }
+  .tools { display: flex; align-items: center; gap: 8px; }
+  .theme-btn { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 17px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); padding: 3px; }
+  .seg button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; padding: 6px 11px; border-radius: 999px; }
+  .seg button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
   main { padding: 56px 0 72px; }
   h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
   h2 { font-size: 22px; margin: 40px 0 10px; }
-  p, li { color: var(--text); }
   .muted { color: var(--muted); }
   ul { padding-left: 22px; }
   li { margin-bottom: 6px; }
-  .note { background: var(--accent-soft); border-radius: 14px; padding: 16px 20px; margin: 28px 0; }
+  .note { background: var(--brand-soft); border-radius: 14px; padding: 16px 20px; margin: 28px 0; }
   footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 14px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -49,75 +52,123 @@
 <header>
   <div class="wrap">
     <a class="logo" href="index.html">QADAM</a>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="Переключить тему">◐</button>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Язык / Тіл">
+        <button type="button" data-lang="ru" aria-pressed="true">РУС</button>
+        <button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Тема">◐</button>
+    </div>
   </div>
 </header>
 
 <main>
   <div class="wrap">
-    <h1>Политика конфиденциальности демо-бота</h1>
-    <p class="muted">Обновлено: 9 декабря 2026</p>
+    <h1 data-i18n="h1">Политика конфиденциальности демо-бота</h1>
+    <p class="muted" data-i18n="updated">Обновлено: 9 декабря 2026</p>
 
-    <p>Это простое объяснение того, какие данные получает демо-бот QADAM, зачем они нужны и как их удалить. Демо-бот создан, чтобы показать владельцам бизнеса, как работает ИИ-бот. Это не рабочий сервис для приёма реальных заказов.</p>
+    <p data-i18n="intro">Это простое объяснение того, какие данные получает демо-бот QADAM, зачем они нужны и как их удалить. Демо-бот создан, чтобы показать владельцам бизнеса, как работает ИИ-бот. Это не рабочий сервис для приёма реальных заказов.</p>
 
-    <div class="note">
-      Пожалуйста, не отправляйте боту паспортные данные, ИИН, номера банковских карт, пароли и сведения о здоровье. Для демо они не нужны.
-    </div>
+    <div class="note" data-i18n="warn">Пожалуйста, не отправляйте боту паспортные данные, ИИН, номера банковских карт, пароли и сведения о здоровье. Для демо они не нужны.</div>
 
-    <h2>Какие данные получает бот</h2>
+    <h2 data-i18n="h_what">Какие данные получает бот</h2>
     <ul>
-      <li>Тексты сообщений, которые вы ему пишете.</li>
-      <li>Имя и номер телефона, если вы сами их укажете в диалоге.</li>
-      <li>Ваше имя и ник в мессенджере, которые мессенджер передаёт боту автоматически.</li>
+      <li data-i18n="w1">Тексты сообщений, которые вы ему пишете.</li>
+      <li data-i18n="w2">Имя и номер телефона, если вы сами их укажете в диалоге.</li>
+      <li data-i18n="w3">Ваше имя и ник в мессенджере, которые мессенджер передаёт боту автоматически.</li>
     </ul>
 
-    <h2>Зачем они нужны</h2>
+    <h2 data-i18n="h_why">Зачем они нужны</h2>
     <ul>
-      <li>Чтобы бот мог ответить на ваш вопрос.</li>
-      <li>Чтобы показать, как заявка доходит до владельца бизнеса.</li>
-      <li>Чтобы я могла связаться с вами, если вы оставили заявку и хотите обсудить бота для своего бизнеса.</li>
+      <li data-i18n="y1">Чтобы бот мог ответить на ваш вопрос.</li>
+      <li data-i18n="y2">Чтобы показать, как заявка доходит до владельца бизнеса.</li>
+      <li data-i18n="y3">Чтобы я могла связаться с вами, если вы оставили заявку и хотите обсудить бота для своего бизнеса.</li>
     </ul>
-    <p>Я не продаю и не передаю ваши данные третьим лицам для рекламы и не делаю рассылок.</p>
+    <p data-i18n="nosell">Я не продаю и не передаю ваши данные третьим лицам для рекламы и не делаю рассылок.</p>
 
-    <h2>Куда попадают данные</h2>
+    <h2 data-i18n="h_where">Куда попадают данные</h2>
     <ul>
-      <li>Если вы оставили заявку, она приходит мне, Гульсезим, личным сообщением в Telegram. Отдельной базы или таблицы с заявками демо-бот не ведёт.</li>
-      <li>Чтобы составить ответ, бот отправляет текст вашего сообщения в сторонний ИИ-сервис (языковую модель). Этот сервис обрабатывает данные по своим правилам.</li>
-      <li>История переписки также хранится в самом мессенджере (Telegram или WhatsApp) по его правилам.</li>
+      <li data-i18n="r1">Если вы оставили заявку, она приходит мне, Гульсезим, личным сообщением в Telegram. Отдельной базы или таблицы с заявками демо-бот не ведёт.</li>
+      <li data-i18n="r2">Чтобы составить ответ, бот отправляет текст вашего сообщения в сторонний ИИ-сервис (языковую модель). Этот сервис обрабатывает данные по своим правилам.</li>
+      <li data-i18n="r3">История переписки также хранится в самом мессенджере (Telegram или WhatsApp) по его правилам.</li>
     </ul>
 
-    <h2>Как удалить данные</h2>
+    <h2 data-i18n="h_del">Как удалить данные</h2>
     <ul>
-      <li>Напишите мне в Telegram: «Удалите мои данные из демо-бота». Я удалю вашу заявку и переписку со своей стороны и напишу вам, когда это будет сделано.</li>
-      <li>Переписку в самом мессенджере вы можете удалить у себя сами: удалите чат с ботом.</li>
+      <li data-i18n="x1">Напишите мне в Telegram: «Удалите мои данные из демо-бота». Я удалю вашу заявку и переписку со своей стороны и напишу вам, когда это будет сделано.</li>
+      <li data-i18n="x2">Переписку в самом мессенджере вы можете удалить у себя сами: удалите чат с ботом.</li>
     </ul>
-    <p class="muted">Данные, которые уже обработал сторонний ИИ-сервис или которые хранит мессенджер, я удалить не могу: это зависит от правил этих сервисов.</p>
+    <p class="muted" data-i18n="x3">Данные, которые уже обработал сторонний ИИ-сервис или которые хранит мессенджер, я удалить не могу: это зависит от правил этих сервисов.</p>
 
-    <h2>Контакт</h2>
-    <!-- ЗАМЕНИТЕ ссылку на свой Telegram -->
-    <p>Вопросы о данных: <a href="https://t.me/your_username" target="_blank" rel="noopener">Telegram</a></p>
+    <h2 data-i18n="h_contact">Контакт</h2>
+    <p><span data-i18n="contact">Вопросы о данных:</span> <a href="https://t.me/jolli_love" target="_blank" rel="noopener">Telegram @jolli_love</a></p>
 
-    <p class="muted" style="margin-top:36px">Этот текст объясняет, как устроен демо-бот, и не является юридическим договором. Если что-то в работе бота изменится, я обновлю эту страницу.</p>
+    <p class="muted" style="margin-top:36px" data-i18n="disclaimer">Этот текст объясняет, как устроен демо-бот, и не является юридическим договором. Если что-то в работе бота изменится, я обновлю эту страницу.</p>
   </div>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 QADAM · Гульсезим · <a href="index.html">На главную</a></div>
+  <div class="wrap">© 2026 QADAM · Гульсезим · <a href="index.html" data-i18n="home">На главную</a></div>
 </footer>
 
 <script>
-  (function () {
-    var root = document.documentElement, saved = null;
-    try { saved = localStorage.getItem("theme"); } catch (e) {}
-    if (saved) root.setAttribute("data-theme", saved);
-    document.getElementById("themeBtn").addEventListener("click", function () {
-      var current = root.getAttribute("data-theme") ||
-        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      var next = current === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
+  var KK = {
+    page_title: "Демо-боттың құпиялық саясаты · QADAM",
+    h1: "Демо-боттың құпиялық саясаты",
+    updated: "Жаңартылған күні: 2026 жылғы 9 желтоқсан",
+    intro: "Бұл QADAM демо-боты қандай деректерді алатынын, олар не үшін қажет екенін және оларды қалай жоюға болатынын қарапайым тілмен түсіндіру. Демо-бот бизнес иелеріне ЖИ-боттың қалай жұмыс істейтінін көрсету үшін жасалған. Бұл нақты тапсырыстарды қабылдайтын жұмыс сервисі емес.",
+    warn: "Өтініш, ботқа паспорт деректерін, ЖСН-ді, банк картасының нөмірлерін, құпиясөздерді және денсаулық туралы мәліметтерді жібермеңіз. Демо үшін олар қажет емес.",
+    h_what: "Бот қандай деректерді алады",
+    w1: "Сіз оған жазған хабарламалардың мәтіні.",
+    w2: "Диалогта өзіңіз көрсетсеңіз, атыңыз бен телефон нөміріңіз.",
+    w3: "Мессенджер ботқа автоматты түрде беретін атыңыз бен никіңіз.",
+    h_why: "Олар не үшін қажет",
+    y1: "Бот сұрағыңызға жауап бере алуы үшін.",
+    y2: "Өтінім бизнес иесіне қалай жететінін көрсету үшін.",
+    y3: "Өтінім қалдырып, өз бизнесіңізге бот жасауды талқылағыңыз келсе, сізбен байланысуым үшін.",
+    nosell: "Деректеріңізді сатпаймын, жарнама үшін үшінші тұлғаларға бермеймін және тарату жасамаймын.",
+    h_where: "Деректер қайда түседі",
+    r1: "Өтінім қалдырсаңыз, ол маған, Гүлсезімге, Telegram-да жеке хабарлама болып келеді. Демо-бот өтінімдердің бөлек базасын немесе кестесін жүргізбейді.",
+    r2: "Жауап құрастыру үшін бот хабарламаңыздың мәтінін бөгде ЖИ-сервиске (тілдік модельге) жібереді. Бұл сервис деректерді өз ережелері бойынша өңдейді.",
+    r3: "Хат алмасу тарихы мессенджердің өзінде де (Telegram немесе WhatsApp) оның ережелері бойынша сақталады.",
+    h_del: "Деректерді қалай жоюға болады",
+    x1: "Маған Telegram-да жазыңыз: «Демо-боттағы деректерімді жойыңыз». Өз тарапымнан өтініміңіз бен хат алмасуды жойып, бұл орындалғанда сізге жазамын.",
+    x2: "Мессенджердегі хат алмасуды өзіңіз де жоя аласыз: ботпен чатты жойыңыз.",
+    x3: "Бөгде ЖИ-сервис өңдеп қойған немесе мессенджер сақтайтын деректерді мен жоя алмаймын: бұл сол сервистердің ережелеріне байланысты.",
+    h_contact: "Байланыс",
+    contact: "Деректер туралы сұрақтар:",
+    disclaimer: "Бұл мәтін демо-боттың қалай құрылғанын түсіндіреді және заңды шарт болып табылмайды. Боттың жұмысында бірдеңе өзгерсе, осы бетті жаңартамын.",
+    home: "Басты бетке"
+  };
+  var root = document.documentElement;
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var RU = { page_title: document.title };
+  nodes.forEach(function (el) { RU[el.dataset.i18n] = el.innerHTML; });
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function setLang(lang) {
+    var dict = lang === "kk" ? KK : RU;
+    nodes.forEach(function (el) { var t = dict[el.dataset.i18n]; if (t !== undefined) el.innerHTML = t; });
+    document.title = dict.page_title;
+    root.lang = lang === "kk" ? "kk" : "ru";
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
     });
-  })();
+    save("lang", lang);
+  }
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.lang); });
+  });
+  var savedTheme = load("theme");
+  if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var current = root.getAttribute("data-theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    save("theme", next);
+  });
+  setLang(load("lang") === "kk" ? "kk" : "ru");
 </script>
 </body>
 </html>
