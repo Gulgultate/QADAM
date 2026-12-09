@@ -1,366 +1,549 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QADAM · ИИ-боты для малого бизнеса Казахстана</title>
-<meta name="description" content="ИИ-боты в Telegram и WhatsApp, которые отвечают клиентам 24/7 на казахском и русском и передают заявки владельцу. Гульсезим, QADAM.">
-<meta name="color-scheme" content="light dark">
+<meta name="description" content="ИИ-боты в WhatsApp и Telegram для малого бизнеса Казахстана: отвечают клиентам на казахском и русском, записывают и передают заявку вам. Бесплатный разбор переписки.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f7f9fc;
+  /* ========== Цвета ========== */
+  :root, [data-theme="dark"] {
+    --bg: #0b0b0c;
+    --surface: #141416;
+    --surface-2: #1b1b1e;
+    --line: #26262a;
+    --text: #f2f2ee;
+    --muted: #9a9a94;
+    --accent: #c8f65a;          /* лайм: кнопки */
+    --accent-text: #c8f65a;     /* лайм: акцентный текст */
+    --on-accent: #0b0b0c;
+    --accent-glow: rgba(200, 246, 90, .16);
+    --grid: rgba(255, 255, 255, .035);
+  }
+  [data-theme="light"] {
+    --bg: #f5f5f1;
     --surface: #ffffff;
-    --surface-2: #eef2f8;
-    --text: #0f172a;
-    --muted: #55607a;
-    --line: #dfe5ef;
-    --brand: #1e3a8a;
-    --brand-soft: #e3eafb;
-    --on-brand: #ffffff;
-    --cta: #f97316;
-    --cta-hover: #ea6a0c;
-    --on-cta: #0f172a;
-    --radius: 16px;
-    --max: 1080px;
-  }
-  [data-theme="dark"] {
-    --bg: #0e1525;
-    --surface: #151e33;
-    --surface-2: #1c2741;
-    --text: #e8edf7;
-    --muted: #9aa6bf;
-    --line: #26324d;
-    --brand: #8fb0ff;
-    --brand-soft: #1e2b4d;
-    --on-brand: #0e1525;
-    --cta: #fb923c;
-    --cta-hover: #fdba74;
-    --on-cta: #0e1525;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0e1525;
-      --surface: #151e33;
-      --surface-2: #1c2741;
-      --text: #e8edf7;
-      --muted: #9aa6bf;
-      --line: #26324d;
-      --brand: #8fb0ff;
-      --brand-soft: #1e2b4d;
-      --on-brand: #0e1525;
-      --cta: #fb923c;
-      --cta-hover: #fdba74;
-      --on-cta: #0e1525;
-    }
+    --surface-2: #efefea;
+    --line: #e2e2dc;
+    --text: #0b0b0c;
+    --muted: #5d5d58;
+    --accent: #c8f65a;
+    --accent-text: #4d7c0f;
+    --on-accent: #0b0b0c;
+    --accent-glow: rgba(160, 210, 40, .22);
+    --grid: rgba(0, 0, 0, .04);
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    transition: background .3s, color .3s;
   }
-  a { color: var(--brand); }
-  img, video { max-width: 100%; display: block; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
-
-  /* Шапка */
-  header.top {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 14px; }
-  .logo { font-weight: 800; letter-spacing: .08em; color: var(--brand); text-decoration: none; white-space: nowrap; }
-  .logo span { color: var(--muted); font-weight: 400; letter-spacing: 0; }
-  nav.menu { display: flex; gap: 20px; }
-  nav.menu a { color: var(--muted); text-decoration: none; font-size: 15px; }
-  nav.menu a:hover { color: var(--text); }
-  .tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .theme-btn {
-    border: 1px solid var(--line); background: var(--surface); color: var(--text);
-    border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 17px;
-  }
-  @media (max-width: 940px) { nav.menu { display: none; } }
-  @media (max-width: 420px) { .logo span { display: none; } }
-
-  /* Переключатели (язык, валюта) */
-  .seg {
-    display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--surface); padding: 3px;
-  }
-  .seg button {
-    border: 0; background: transparent; color: var(--muted); cursor: pointer;
-    font: inherit; font-size: 13px; font-weight: 600; padding: 6px 11px; border-radius: 999px;
-  }
-  .seg button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
-
-  /* Кнопки */
-  .btn {
-    display: inline-block; padding: 13px 22px; border-radius: 999px;
-    font-weight: 700; text-decoration: none; font-size: 16px; border: 1px solid transparent;
-  }
-  .btn-primary { background: var(--cta); color: var(--on-cta); }
-  .btn-primary:hover { background: var(--cta-hover); }
-  .btn-ghost { border-color: var(--line); color: var(--text); background: var(--surface); }
-  .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
-
-  /* Секции */
-  section { padding: 84px 0; border-bottom: 1px solid var(--line); }
-  .eyebrow { color: var(--brand); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; }
-  h1, h2, h3 { line-height: 1.2; margin: 0; }
-  h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -.02em; }
-  h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.01em; margin-bottom: 14px; }
-  h3 { font-size: 19px; margin-bottom: 8px; }
-  .lead { color: var(--muted); font-size: 19px; max-width: 660px; margin: 0 0 36px; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3 { font-family: "Unbounded", "Manrope", sans-serif; font-weight: 600; line-height: 1.12; margin: 0; overflow-wrap: break-word; }
+  h1 { font-size: clamp(32px, 4.6vw, 58px); letter-spacing: -.02em; }
+  h2 { font-size: clamp(26px, 3.3vw, 42px); letter-spacing: -.015em; margin-bottom: 16px; }
+  h3 { font-size: 18px; font-weight: 500; margin-bottom: 8px; line-height: 1.3; }
+  em { font-style: normal; color: var(--accent-text); }
   p { margin: 0 0 12px; }
   .muted { color: var(--muted); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent-text); margin: 0 0 18px;
+  }
+  .eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--accent); }
+  .lead { color: var(--muted); font-size: 19px; max-width: 640px; margin: 0 0 44px; }
+  section { padding: 110px 0; position: relative; }
+  @media (max-width: 760px) { section { padding: 76px 0; } }
 
+  /* ========== Кнопки ========== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 26px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 16px;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer;
+    transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+  }
+  .btn-accent { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 0 var(--accent-glow); }
+  .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 10px 40px var(--accent-glow), 0 0 0 6px var(--accent-glow); }
+  .btn-line { border-color: var(--line); background: transparent; color: var(--text); }
+  .btn-line:hover { border-color: var(--text); }
+  .btn .arr { transition: transform .2s; }
+  .btn:hover .arr { transform: translateX(4px); }
+
+  /* ========== Шапка ========== */
+  header.top {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    transition: background .3s, border-color .3s, backdrop-filter .3s;
+    border-bottom: 1px solid transparent;
+  }
+  header.top.scrolled {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+  .logo { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .06em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+  nav.menu { display: flex; gap: 28px; }
+  nav.menu a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600; transition: color .2s; }
+  nav.menu a:hover { color: var(--text); }
+  .tools { display: flex; align-items: center; gap: 10px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+  .seg button {
+    border: 0; background: transparent; color: var(--muted); cursor: pointer;
+    font: inherit; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; letter-spacing: .03em;
+  }
+  .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
+    color: var(--text); cursor: pointer; display: grid; place-items: center;
+  }
+  .top .btn { padding: 11px 20px; font-size: 14px; }
+  @media (max-width: 1020px) { nav.menu { display: none; } }
+  @media (max-width: 640px) { .top .btn { display: none; } }
+
+  /* ========== 1. Первый экран ========== */
+  .hero { padding: 150px 0 90px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+  }
+  .hero::after {
+    content: ""; position: absolute; width: 620px; height: 620px; right: -120px; top: 40px; pointer-events: none;
+    background: radial-gradient(circle, var(--accent-glow), transparent 65%);
+  }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.12fr .88fr; gap: 56px; align-items: center; }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } .hero { padding-top: 120px; } }
+  .badge {
+    display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 600; margin-bottom: 26px;
+  }
+  .avatar-sm { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(200,246,90,.6); } 70% { box-shadow: 0 0 0 10px rgba(200,246,90,0); } 100% { box-shadow: 0 0 0 0 rgba(200,246,90,0); } }
+  .hero .sub { color: var(--muted); font-size: 19px; max-width: 560px; margin: 24px 0 34px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .offer-note { font-size: 14px; color: var(--muted); margin: 16px 0 0; max-width: 520px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; padding: 0; list-style: none; }
+  .facts li { font-size: 14px; font-weight: 600; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+
+  /* Анимированный чат */
+  .phone {
+    position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 28px;
+    padding: 18px; min-height: 430px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6);
+  }
+  .chat-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .bot-ava { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 12px; }
+  .chat-head strong { display: block; font-size: 15px; }
+  .status { font-size: 13px; color: var(--accent-text); }
+  .msg { max-width: 84%; padding: 10px 14px; border-radius: 16px; margin-bottom: 10px; font-size: 15px; line-height: 1.45; }
+  .msg small { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; text-align: right; }
+  .msg.in { background: var(--surface-2); border-bottom-left-radius: 5px; }
+  .msg.out { background: var(--accent); color: var(--on-accent); margin-left: auto; border-bottom-right-radius: 5px; }
+  .msg.out small { color: rgba(11,11,12,.55); }
+  .typing { display: inline-flex; gap: 4px; padding: 12px 14px; background: var(--surface-2); border-radius: 16px; border-bottom-left-radius: 5px; }
+  .typing.out { margin-left: auto; display: flex; width: max-content; background: var(--accent); }
+  .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
+  .typing.out span { background: var(--on-accent); }
+  .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .js .chat-seq > * { display: none; }
+  .js .chat-seq > .shown { display: block; animation: pop .35s ease both; }
+  .js .chat-seq > .typing.shown { display: inline-flex; }
+  .js .chat-seq > .typing.out.shown { display: flex; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+  .notify {
+    position: absolute; left: -28px; bottom: -26px; width: 270px;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px;
+    box-shadow: 0 24px 50px -20px rgba(0,0,0,.7); font-size: 14px;
+    opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .5s;
+  }
+  .notify.show { opacity: 1; transform: none; }
+  .notify b { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--accent-text); margin-bottom: 4px; }
+  .phone-note { position: absolute; right: 18px; bottom: -30px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 900px) { .notify { left: 12px; } .phone { margin-bottom: 40px; } }
+  .no-js-hide { }
+
+  /* ========== 2. Бегущая строка ========== */
+  .marquee { padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .marquee-track { display: flex; width: max-content; animation: scroll 40s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-track span {
+    font-family: "Unbounded", sans-serif; font-size: 18px; font-weight: 500; white-space: nowrap;
+    padding: 0 28px; color: var(--muted); display: inline-flex; align-items: center; gap: 56px;
+  }
+  .marquee-track span::after { content: "✦"; color: var(--accent-text); font-size: 14px; margin-left: 28px; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ========== Общие карточки ========== */
   .grid { display: grid; gap: 18px; }
   .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 860px) { .g2, .g3 { grid-template-columns: minmax(0, 1fr); } }
-
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 960px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); } }
   .card {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 26px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px;
+    transition: border-color .25s, transform .25s;
   }
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
   .card p:last-child { margin-bottom: 0; }
-  .tag {
-    display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: 999px;
-    background: var(--brand-soft); color: var(--brand); font-weight: 600; margin-bottom: 12px;
+  .num { font-family: "Unbounded", sans-serif; font-size: 14px; color: var(--accent-text); margin-bottom: 18px; display: block; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-bottom: 14px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .chip { font-size: 13px; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; color: var(--muted); }
+
+  /* ========== 3. Проблема → решение ========== */
+  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 0; margin: 56px 0 18px; }
+  .flow-step { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+  .flow-step.hl { border-color: var(--accent); box-shadow: 0 0 60px -20px var(--accent-glow); }
+  .flow-step .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; margin-bottom: 16px; font-size: 20px; }
+  .flow-step.hl .ic { background: var(--accent); color: var(--on-accent); }
+  .flow-step p { margin: 0; font-weight: 600; }
+  .flow-line { width: 56px; align-self: center; height: 2px; position: relative; overflow: hidden; background: var(--line); }
+  .flow-line::after { content: ""; position: absolute; top: 0; left: -40%; width: 40%; height: 100%; background: var(--accent); animation: run 1.8s linear infinite; }
+  @keyframes run { to { left: 100%; } }
+  @media (max-width: 860px) {
+    .flow { grid-template-columns: minmax(0, 1fr); }
+    .flow-line { width: 2px; height: 34px; justify-self: center; }
+    .flow-line::after { width: 100%; height: 40%; left: 0; top: -40%; animation-name: rundown; }
+    @keyframes rundown { to { top: 100%; } }
   }
+  .sub-title { font-family: "Unbounded", sans-serif; font-size: 15px; font-weight: 500; color: var(--muted); margin: 64px 0 20px; }
 
-  /* Первый экран */
-  .hero { padding: 72px 0 84px; background: linear-gradient(180deg, var(--brand-soft) 0%, var(--bg) 100%); }
-  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
-  @media (max-width: 860px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } .hero { padding-top: 48px; } }
-  .hero p.sub { color: var(--muted); font-size: 19px; margin: 20px 0 30px; max-width: 560px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .points { list-style: none; padding: 0; margin: 30px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; color: var(--muted); font-size: 15px; }
-  .points li::before { content: "✓ "; color: var(--brand); font-weight: 700; }
-
-  /* Пример диалога */
-  .chat {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
-    padding: 18px; box-shadow: 0 24px 50px -30px rgba(15, 23, 42, .45);
+  /* ========== 4. Работы ========== */
+  .work-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .work-grid { grid-template-columns: minmax(0, 1fr); } }
+  .video-slot {
+    aspect-ratio: 16 / 10; border-radius: 22px; border: 1px dashed var(--line);
+    background: radial-gradient(circle at 30% 20%, var(--accent-glow), transparent 55%), var(--surface);
+    display: grid; place-items: center; text-align: center; color: var(--muted); padding: 24px;
   }
-  .chat-head { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; font-size: 14px; }
-  .dot { width: 34px; height: 34px; border-radius: 50%; background: var(--brand); display: grid; place-items: center; color: var(--on-brand); font-weight: 700; font-size: 13px; }
-  .msg { max-width: 85%; padding: 9px 13px; border-radius: 14px; margin-bottom: 8px; font-size: 15px; line-height: 1.45; }
-  .msg small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; text-align: right; }
-  .in { background: var(--surface-2); border-bottom-left-radius: 4px; }
-  .out { background: var(--brand-soft); margin-left: auto; border-bottom-right-radius: 4px; }
-  .chat-note { font-size: 12px; color: var(--muted); text-align: center; margin: 10px 0 0; }
+  .play { width: 74px; height: 74px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; margin: 0 auto 16px; font-size: 24px; }
+  .projects { display: grid; gap: 12px; }
+  .project { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+  .project h3 { font-size: 16px; }
+  .project p { font-size: 15px; margin: 0; }
+  .project .tag { margin-bottom: 10px; }
 
-  /* Боли */
-  .pains { margin-top: 36px; }
-  .pain { border-left: 3px solid var(--cta); padding: 4px 0 4px 18px; }
+  /* ========== 5. Процесс ========== */
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
+  @media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+  .steps li { counter-increment: s; position: relative; padding: 28px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+  .steps li::before { content: "0" counter(s); font-family: "Unbounded", sans-serif; font-size: 40px; font-weight: 600; color: var(--accent-text); display: block; margin-bottom: 22px; line-height: 1; }
+  .guarantees { margin-top: 18px; }
+  .guar { display: flex; gap: 14px; align-items: flex-start; padding: 22px; border: 1px solid var(--line); border-radius: 18px; }
+  .guar .tick { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+  .guar h3 { font-size: 15px; margin-bottom: 4px; }
+  .guar p { font-size: 14px; color: var(--muted); margin: 0; }
 
-  /* Услуги */
-  .service-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-  .chip { font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--muted); }
-
-  /* Цены */
-  .price-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+  /* ========== 6. Тарифы ========== */
+  .price-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
   .price-head .lead { margin-bottom: 0; }
-  .plan { display: flex; flex-direction: column; }
-  .plan.featured { border: 2px solid var(--brand); }
-  .plan h3 { font-size: 22px; }
-  .price { margin: 14px 0 4px; }
-  .price .label { display: block; font-size: 13px; color: var(--muted); }
-  .price .amount { font-size: 30px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
-  .price .sub-amount { font-size: 18px; font-weight: 700; }
-  .plan ul { list-style: none; padding: 0; margin: 18px 0 24px; flex-grow: 1; }
-  .plan li { padding: 6px 0 6px 26px; position: relative; color: var(--muted); border-top: 1px solid var(--line); }
-  .plan li::before { content: "✓"; position: absolute; left: 0; color: var(--brand); font-weight: 700; }
-  .plan .btn { text-align: center; }
-  .price-note { font-size: 14px; color: var(--muted); margin-top: 22px; }
+  .plan { display: flex; flex-direction: column; position: relative; padding: 32px; }
+  .plan.featured { border-color: var(--accent); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, var(--surface)), var(--surface) 45%); }
+  .plan .ribbon { position: absolute; top: 22px; right: 22px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; }
+  .plan h3 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .plan .for { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+  .price-row { margin-bottom: 14px; }
+  .price-row .label { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .price-row .big { font-family: "Unbounded", sans-serif; font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; letter-spacing: -.02em; }
+  .price-row .small { font-weight: 800; font-size: 18px; }
+  .plan ul { list-style: none; padding: 0; margin: 10px 0 28px; flex-grow: 1; }
+  .plan li { padding: 10px 0 10px 28px; position: relative; color: var(--muted); border-top: 1px solid var(--line); font-size: 15px; }
+  .plan li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-text); font-weight: 800; }
+  .price-note { font-size: 14px; color: var(--muted); margin: 22px 0 0; max-width: 820px; }
 
-  /* Шаги */
-  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 860px) { .steps { grid-template-columns: minmax(0, 1fr); } }
-  .steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .steps li::before {
-    content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-    background: var(--brand); color: var(--on-brand); font-weight: 700; margin-bottom: 12px;
-  }
-  .quality { margin-top: 28px; }
-  ul.clean { padding-left: 20px; margin: 0; }
-  ul.clean li { margin-bottom: 6px; }
-
-  /* Демо */
-  .video-slot, .shot {
-    border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface-2);
-    display: grid; place-items: center; text-align: center; color: var(--muted); padding: 20px;
-  }
-  .video-slot { aspect-ratio: 16 / 9; }
-  .shot { aspect-ratio: 9 / 16; font-size: 13px; padding: 8px; min-width: 0; }
-  .demo-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  @media (max-width: 860px) { .demo-grid { grid-template-columns: minmax(0, 1fr); } }
-
-  /* Возражения */
-  details {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 18px 22px; margin-bottom: 10px;
-  }
-  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  /* ========== 7. FAQ ========== */
+  .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; }
+  @media (max-width: 900px) { .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+  details { border-bottom: 1px solid var(--line); padding: 22px 0; }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 18px; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--brand); font-size: 22px; line-height: 1; }
-  details[open] summary::after { content: "−"; }
-  details p { margin: 12px 0 0; color: var(--muted); }
+  summary .pm { flex: 0 0 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: transform .25s, background .25s; color: var(--accent-text); }
+  details[open] summary .pm { transform: rotate(45deg); background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  details p { margin: 14px 0 0; color: var(--muted); max-width: 640px; }
 
-  /* Контакты */
-  .contacts { text-align: center; background: var(--brand-soft); }
-  .contacts .lead { margin-left: auto; margin-right: auto; }
-  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+  /* ========== 8. Контакты ========== */
+  .contact-section { padding-bottom: 120px; }
+  .contact-box {
+    position: relative; overflow: hidden; border-radius: 32px; border: 1px solid var(--line);
+    background: radial-gradient(ellipse 70% 60% at 0% 0%, var(--accent-glow), transparent 60%), var(--surface);
+    padding: clamp(28px, 5vw, 64px);
+  }
+  .contact-box h2 { max-width: 760px; }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; margin-top: 40px; }
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+  .person { background: var(--bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+  .person-top { display: flex; gap: 18px; align-items: center; }
+  .photo { width: 96px; height: 96px; border-radius: 22px; object-fit: cover; background: var(--surface-2); flex: 0 0 96px; }
+  .photo-fallback { width: 96px; height: 96px; border-radius: 22px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: "Unbounded", sans-serif; font-size: 36px; font-weight: 700; flex: 0 0 96px; }
+  .person h3 { font-size: 20px; margin-bottom: 4px; }
+  .person .role { color: var(--muted); font-size: 14px; margin: 0; }
+  .online { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--accent-text); margin-top: 8px; }
+  .quote { font-size: 16px; margin: 0; }
+  .direct { display: grid; gap: 10px; }
+  .direct a {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none;
+    padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; transition: border-color .2s, background .2s;
+  }
+  .direct a:hover { border-color: var(--accent); background: var(--surface); }
+  .direct .ch { font-weight: 800; display: flex; align-items: center; gap: 10px; }
+  .direct .val { color: var(--muted); font-size: 14px; }
+  .next { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: n; }
+  .next li { counter-increment: n; display: flex; gap: 12px; font-size: 15px; color: var(--muted); }
+  .next li::before { content: counter(n); flex: 0 0 24px; height: 24px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent-text); display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+  .next-title { font-weight: 800; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; }
 
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .form { background: var(--bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px; }
+  .form h3 { font-size: 20px; margin-bottom: 6px; }
+  .form .hint { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+  .field { margin-bottom: 20px; }
+  .field-label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt {
+    border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 999px;
+    padding: 9px 15px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s;
+  }
+  .opt:hover { border-color: var(--text); }
+  .opt[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .input {
+    width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text); font: inherit; font-size: 16px;
+  }
+  .input:focus { outline: none; border-color: var(--accent); }
+  .send { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+  @media (max-width: 480px) { .send { grid-template-columns: minmax(0, 1fr); } }
+  .send .btn { width: 100%; padding: 16px 18px; }
+  .fine { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+  .toast {
+    position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); z-index: 80;
+    background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  :focus-visible { outline: 2px solid var(--cta); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  /* ========== Подвал и мобильная панель ========== */
+  footer { border-top: 1px solid var(--line); padding: 36px 0 110px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  footer a { text-decoration: none; } footer a:hover { color: var(--text); }
+  @media (min-width: 761px) { footer { padding-bottom: 40px; } }
+  .mbar { display: none; }
+  @media (max-width: 760px) {
+    .mbar {
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; display: flex; gap: 8px;
+      padding: 8px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line);
+      transform: translateY(120%); transition: transform .35s;
+    }
+    .mbar.show { transform: none; }
+    .mbar .btn { flex: 1; padding: 13px 16px; font-size: 15px; }
+    .mbar .wa { flex: 0 0 auto; }
+  }
+
+  /* ========== Появление при прокрутке ========== */
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="top" id="top-bar">
   <div class="wrap">
-    <a class="logo" href="#top">QADAM <span>· Гульсезим</span></a>
+    <a class="logo" href="#"><span class="logo-mark"></span>QADAM</a>
     <nav class="menu" aria-label="Разделы">
-      <a href="#services" data-i18n="nav_services">Услуги</a>
-      <a href="#pricing" data-i18n="nav_pricing">Цены</a>
-      <a href="#process" data-i18n="nav_process">Как работаю</a>
-      <a href="#demo" data-i18n="nav_demo">Демо</a>
-      <a href="#projects" data-i18n="nav_projects">Проекты</a>
+      <a href="#solution" data-i18n="nav_solution">Решение</a>
+      <a href="#work" data-i18n="nav_work">Работы</a>
+      <a href="#process" data-i18n="nav_process">Процесс</a>
+      <a href="#pricing" data-i18n="nav_pricing">Тарифы</a>
       <a href="#faq" data-i18n="nav_faq">Вопросы</a>
-      <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
     </nav>
     <div class="tools">
       <div class="seg" role="group" aria-label="Язык / Тіл">
         <button type="button" data-lang="ru" aria-pressed="true">РУС</button>
         <button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button>
       </div>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="Тема">◐</button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Тема">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn btn-accent" href="#contacts" data-i18n="cta_short">Бесплатный разбор</a>
     </div>
   </div>
 </header>
 
-<main id="top">
+<main>
 
-  <!-- 1. Первый экран -->
+  <!-- ===== 1. ПЕРВЫЙ ЭКРАН ===== -->
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow" data-i18n="hero_eyebrow">ИИ-боты для малого бизнеса Казахстана</p>
-        <h1 data-i18n="hero_title">Клиент написал — ему сразу ответили. Даже ночью.</h1>
-        <p class="sub" data-i18n="hero_sub">Я делаю ИИ-ботов в Telegram и WhatsApp. Они отвечают вашим клиентам 24/7 на казахском и русском, собирают заявку и сразу передают её вам.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#contacts" data-i18n="btn_discuss">Обсудить бота</a>
-          <a class="btn btn-ghost" href="#demo" data-i18n="btn_demo">Посмотреть демо</a>
+        <div class="badge">
+          <img class="avatar-sm" src="photo.jpg" alt="" onerror="this.style.display='none'">
+          <span class="live"></span>
+          <span data-i18n="badge">Гульсезим · на связи 24/7</span>
         </div>
-        <ul class="points">
-          <li data-i18n="pt_lang">Казахский и русский</li>
-          <li data-i18n="pt_msg">Telegram и WhatsApp</li>
-          <li data-i18n="pt_crm">Заявки в Telegram, таблицу или CRM</li>
+        <h1 data-i18n="hero_title">Клиент написал ночью — <em>бот уже ответил</em></h1>
+        <p class="sub" data-i18n="hero_sub">ИИ-боты в WhatsApp и Telegram для малого бизнеса Казахстана. Отвечают клиентам на казахском и русском, записывают и сразу передают заявку вам.</p>
+        <div class="actions">
+          <a class="btn btn-accent" href="#contacts"><span data-i18n="cta_main">Получить бесплатный разбор</span><span class="arr">→</span></a>
+          <a class="btn btn-line" href="#solution" data-i18n="cta_how">Как это работает</a>
+        </div>
+        <p class="offer-note" data-i18n="offer_note">Напишу в ваш WhatsApp как обычный клиент и покажу, где теряются заявки. Бесплатно и ни к чему не обязывает.</p>
+        <ul class="facts">
+          <li data-i18n="fact1">Казахский и русский</li>
+          <li data-i18n="fact2">WhatsApp и Telegram</li>
+          <li data-i18n="fact3">Заявки в Telegram или CRM</li>
         </ul>
       </div>
 
-      <div class="chat">
-        <div class="chat-head"><div class="dot">AI</div><div><strong data-i18n="chat_name">Бот салона</strong><br><span class="muted" data-i18n="chat_online">онлайн</span></div></div>
-        <div class="msg in">Сәлеметсіз бе! Ертеңге маникюрге жазылуға бола ма?<small>23:40</small></div>
-        <div class="msg out">Сәлеметсіз бе! Иә, ертең бос уақыт бар. Сізге қай уақыт ыңғайлы?<small>23:40</small></div>
-        <div class="msg in">Сағат 12-де<small>23:41</small></div>
-        <div class="msg out">Жазып қойдым ✨ Атыңыз бен телефон нөміріңізді қалдырыңызшы.<small>23:41</small></div>
-        <p class="chat-note" data-i18n="chat_note">Пример того, как может выглядеть диалог</p>
+      <div class="phone" aria-label="Пример диалога">
+        <div class="chat-head">
+          <div class="bot-ava">AI</div>
+          <div><strong data-i18n="chat_name">Бот салона красоты</strong><span class="status" id="chatStatus" data-i18n="chat_online">онлайн</span></div>
+        </div>
+        <div class="chat-seq" id="chatSeq">
+          <div class="msg in">Сәлеметсіз бе! Ертеңге маникюрге жазылуға бола ма?<small>23:40</small></div>
+          <div class="typing out"><span></span><span></span><span></span></div>
+          <div class="msg out">Сәлеметсіз бе! Иә, ертең 12:00 мен 15:00 бос. Қайсысы ыңғайлы?<small>23:40</small></div>
+          <div class="msg in">12:00, рахмет!<small>23:41</small></div>
+          <div class="typing out"><span></span><span></span><span></span></div>
+          <div class="msg out">Жазып қойдым ✨ Атыңыз бен телефон нөміріңізді қалдырыңызшы.<small>23:41</small></div>
+        </div>
+        <div class="notify" id="notify">
+          <b><span class="live"></span><span data-i18n="notify_title">Новая заявка · владельцу в Telegram</span></b>
+          <span data-i18n="notify_body">Айгерим · маникюр · завтра 12:00</span>
+        </div>
+        <span class="phone-note" data-i18n="chat_note">пример диалога</span>
       </div>
     </div>
   </section>
 
-  <!-- 2. Кому помогаю -->
-  <section id="audience">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="aud_eyebrow">Кому помогаю</p>
-      <h2 data-i18n="aud_title">Небольшим бизнесам, где клиенты пишут в мессенджеры</h2>
-      <p class="lead" data-i18n="aud_lead">Особенно там, где владелец сам и отвечает, и работает, и ведёт соцсети.</p>
-      <div class="grid g3">
-        <div class="card">
-          <h3 data-i18n="aud1_t">Сервисные бизнесы</h3>
-          <p class="muted" data-i18n="aud1_d">Салоны красоты, клиники, автосервисы, учебные центры. Нужна запись и напоминания о визите.</p>
-        </div>
-        <div class="card">
-          <h3 data-i18n="aud2_t">Мебель и товары на заказ</h3>
-          <p class="muted" data-i18n="aud2_d">Мебельные цеха, текстиль, двери, шторы. Долгая сделка и много вопросов «сколько стоит, какие сроки».</p>
-        </div>
-        <div class="card">
-          <h3 data-i18n="aud3_t">Небольшие магазины</h3>
-          <p class="muted" data-i18n="aud3_d">Instagram-магазины и онлайн-торговля. Заявки в Direct и WhatsApp теряются в переписке.</p>
-        </div>
-      </div>
-
-      <div class="grid g3 pains">
-        <div class="pain">
-          <h3 data-i18n="pain1_t">Заявки теряются</h3>
-          <p class="muted" data-i18n="pain1_d">Клиент написал вечером или в выходные, ответ пришёл через несколько часов. За это время он уже записался к конкуренту.</p>
-        </div>
-        <div class="pain">
-          <h3 data-i18n="pain2_t">Владелец всё делает сам</h3>
-          <p class="muted" data-i18n="pain2_d">Отвечает в нескольких мессенджерах на одни и те же вопросы, и на развитие бизнеса времени не остаётся.</p>
-        </div>
-        <div class="pain">
-          <h3 data-i18n="pain3_t">Обращения не фиксируются</h3>
-          <p class="muted" data-i18n="pain3_d">Непонятно, сколько людей написало и сколько из них стали клиентами.</p>
-        </div>
-      </div>
+  <!-- ===== 2. БЕГУЩАЯ СТРОКА ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span data-i18n="mq1">Салоны красоты</span><span data-i18n="mq2">Клиники</span><span data-i18n="mq3">Автосервисы</span><span data-i18n="mq4">Мебель на заказ</span><span data-i18n="mq5">Instagram-магазины</span><span data-i18n="mq6">Учебные центры</span><span>WhatsApp Business API</span><span>Telegram</span><span>Bitrix24</span><span>amoCRM</span><span data-i18n="mq7">Google Таблицы</span>
+      <span data-i18n="mq1">Салоны красоты</span><span data-i18n="mq2">Клиники</span><span data-i18n="mq3">Автосервисы</span><span data-i18n="mq4">Мебель на заказ</span><span data-i18n="mq5">Instagram-магазины</span><span data-i18n="mq6">Учебные центры</span><span>WhatsApp Business API</span><span>Telegram</span><span>Bitrix24</span><span>amoCRM</span><span data-i18n="mq7">Google Таблицы</span>
     </div>
-  </section>
+  </div>
 
-  <!-- 3. Услуги -->
-  <section id="services">
+  <!-- ===== 3. ПРОБЛЕМА → РЕШЕНИЕ ===== -->
+  <section id="solution">
     <div class="wrap">
-      <p class="eyebrow" data-i18n="srv_eyebrow">Услуги</p>
-      <h2 data-i18n="srv_title">Что я делаю</h2>
-      <p class="lead" data-i18n="srv_lead">Пакеты и цены — в следующем разделе.</p>
+      <p class="eyebrow reveal" data-i18n="sol_eyebrow">Проблема → решение</p>
+      <h2 class="reveal" data-i18n="sol_title">Заявки теряются не в рекламе, а <em>в переписке</em></h2>
+
+      <div class="grid g3" style="margin-top:40px">
+        <div class="card reveal"><span class="num">01</span><h3 data-i18n="pain1_t">Ответ пришёл утром</h3><p class="muted" data-i18n="pain1_d">Клиент написал вечером, а утром уже записан к конкуренту, который ответил первым.</p></div>
+        <div class="card reveal"><span class="num">02</span><h3 data-i18n="pain2_t">Одни и те же вопросы</h3><p class="muted" data-i18n="pain2_d">«Сколько стоит?», «Есть время завтра?» — владелец отвечает на это вместо работы.</p></div>
+        <div class="card reveal"><span class="num">03</span><h3 data-i18n="pain3_t">Заявки нигде не видны</h3><p class="muted" data-i18n="pain3_d">Непонятно, сколько людей написало и сколько из них стали клиентами.</p></div>
+      </div>
+
+      <div class="flow reveal">
+        <div class="flow-step"><div class="ic">💬</div><p data-i18n="flow1">Клиент пишет в WhatsApp или Telegram — днём, ночью, в выходные</p></div>
+        <div class="flow-line"></div>
+        <div class="flow-step hl"><div class="ic">AI</div><p data-i18n="flow2">ИИ-бот за секунды отвечает на казахском или русском по вашему прайсу</p></div>
+        <div class="flow-line"></div>
+        <div class="flow-step"><div class="ic">✓</div><p data-i18n="flow3">Заявка с именем и телефоном приходит вам в Telegram или CRM</p></div>
+      </div>
+
+      <p class="sub-title reveal" data-i18n="srv_title">Что я внедряю</p>
       <div class="grid g3">
-        <div class="card">
+        <div class="card reveal">
           <span class="tag">Telegram</span>
           <h3 data-i18n="srv1_t">ИИ-бот приёма заявок</h3>
-          <p class="muted" data-i18n="srv1_d">Отвечает на частые вопросы о ценах, сроках и адресе на казахском и русском. Собирает имя, телефон и запрос и сразу присылает заявку вам.</p>
-          <div class="service-meta"><span class="chip" data-i18n="srv1_c1">5–7 дней</span><span class="chip" data-i18n="srv1_c2">Под ключ + обучение</span></div>
+          <p class="muted" data-i18n="srv1_d">Отвечает на частые вопросы о ценах, сроках и адресе, собирает имя, телефон и запрос и сразу присылает заявку вам.</p>
+          <div class="chips"><span class="chip" data-i18n="srv1_c">5–7 дней</span></div>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <span class="tag">WhatsApp</span>
           <h3 data-i18n="srv2_t">ИИ-ответы в WhatsApp</h3>
-          <p class="muted" data-i18n="srv2_d">Тот же ассистент там, где пишет большинство клиентов в Казахстане. Сложный диалог можно передать живому человеку.</p>
-          <div class="service-meta"><span class="chip" data-i18n="srv2_c1">7–10 дней</span><span class="chip" data-i18n="srv2_c2">Официальный WhatsApp Business API</span></div>
+          <p class="muted" data-i18n="srv2_d">Там, где пишет большинство клиентов в Казахстане. Через официальный WhatsApp Business API, сложный диалог передаётся человеку.</p>
+          <div class="chips"><span class="chip" data-i18n="srv2_c">7–10 дней</span></div>
         </div>
-        <div class="card">
-          <span class="tag">CRM · сайт</span>
+        <div class="card reveal">
+          <span class="tag" data-i18n="srv3_tag">CRM · сайт</span>
           <h3 data-i18n="srv3_t">Интеграции</h3>
           <p class="muted" data-i18n="srv3_d">Заявки из ботов, сайта и Instagram Direct собираются в одном месте: Bitrix24, amoCRM или Google-таблица.</p>
-          <div class="service-meta"><span class="chip" data-i18n="srv3_c1">3–7 дней</span><span class="chip" data-i18n="srv3_c2">К вашим сервисам</span></div>
+          <div class="chips"><span class="chip" data-i18n="srv3_c">3–7 дней</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. Цены -->
+  <!-- ===== 4. РАБОТЫ И ДЕМО ===== -->
+  <section id="work">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-i18n="work_eyebrow">Работы и демо</p>
+      <h2 class="reveal" data-i18n="work_title">Показываю, <em>а не рассказываю</em></h2>
+      <p class="lead reveal" data-i18n="work_lead">Скоро здесь появятся видео ботов в работе. Клиентских кейсов у меня пока нет, поэтому честно показываю учебные и демо-проекты.</p>
+      <div class="work-grid">
+        <!-- ЗАМЕНИТЕ, когда будет видео: положите demo.mp4 рядом с index.html и вставьте вместо блока ниже:
+             <video src="demo.mp4" controls playsinline style="width:100%;border-radius:22px"></video> -->
+        <div class="video-slot reveal">
+          <div><div class="play">▶</div><strong data-i18n="video_t">Видео демо скоро</strong><br><span class="muted" data-i18n="video_d">Бот отвечает клиенту и передаёт заявку владельцу</span></div>
+        </div>
+        <div class="projects">
+          <div class="project reveal"><span class="tag" data-i18n="tag_demo">Демо-проект</span><h3 data-i18n="pr1_t">Бот приёма заявок для мебельного цеха</h3><p class="muted" data-i18n="pr1_d">Telegram-бот отвечает на частые вопросы и собирает заявку. Использую его как демо для клиентов.</p></div>
+          <div class="project reveal"><span class="tag" data-i18n="tag_concept">Демо-концепт</span><h3 data-i18n="pr2_t">Бот записи для салона красоты</h3><p class="muted" data-i18n="pr2_d">Отвечает клиенткам на казахском и русском, предлагает свободное время и записывает на услугу.</p></div>
+          <div class="project reveal"><span class="tag" data-i18n="tag_study">Учебный проект</span><h3 data-i18n="pr3_t">Бот «ИИ-дайджест»</h3><p class="muted" data-i18n="pr3_d">Python + Gemini: читает публичные Telegram-каналы и присылает краткий дайджест.</p></div>
+          <div class="project reveal"><span class="tag" data-i18n="tag_study">Учебный проект</span><h3>WhatsApp-бот</h3><p class="muted" data-i18n="pr4_d">Практика подключения бота к WhatsApp.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. КАК РАБОТАЮ ===== -->
+  <section id="process">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-i18n="proc_eyebrow">Как работаю</p>
+      <h2 class="reveal" data-i18n="proc_title">От разбора до запуска — <em>4 шага</em></h2>
+      <p class="lead reveal" data-i18n="proc_lead">Сначала вы видите, где теряете клиентов, и пробуете бота сами. Решение принимаете потом.</p>
+      <ol class="steps">
+        <li class="reveal"><h3 data-i18n="st1_t">Бесплатный разбор</h3><p class="muted" data-i18n="st1_d">Пишу вам как клиент и показываю, где теряются заявки.</p></li>
+        <li class="reveal"><h3 data-i18n="st2_t">Демо на ваших данных</h3><p class="muted" data-i18n="st2_d">Собираю бота на вашем прайсе — вы пишете ему сами, как клиент.</p></li>
+        <li class="reveal"><h3 data-i18n="st3_t">Запуск</h3><p class="muted" data-i18n="st3_d">Настройка, 2–3 дня теста у вас, правки и обучение.</p></li>
+        <li class="reveal"><h3 data-i18n="st4_t">Поддержка</h3><p class="muted" data-i18n="st4_d">Первые 2 недели каждый день проверяю диалоги и улучшаю ответы.</p></li>
+      </ol>
+      <div class="grid g4 guarantees">
+        <div class="guar reveal"><span class="tick">✓</span><div><h3 data-i18n="g1_t">50+ тестовых вопросов</h3><p data-i18n="g1_d">На казахском и русском, включая «неудобные», до запуска.</p></div></div>
+        <div class="guar reveal"><span class="tick">✓</span><div><h3 data-i18n="g2_t">Бот не придумывает</h3><p data-i18n="g2_d">Отвечает только по вашей базе. Сложный вопрос передаёт человеку.</p></div></div>
+        <div class="guar reveal"><span class="tick">✓</span><div><h3 data-i18n="g3_t">Официальный WhatsApp API</h3><p data-i18n="g3_d">Без серых схем, из-за которых блокируют номера.</p></div></div>
+        <div class="guar reveal"><span class="tick">✓</span><div><h3 data-i18n="g4_t">Данные клиентов у вас</h3><p data-i18n="g4_d">Заявки идут напрямую вам или в вашу CRM, у себя я их не храню.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. ТАРИФЫ ===== -->
   <section id="pricing">
     <div class="wrap">
       <div class="price-head">
         <div>
-          <p class="eyebrow" data-i18n="pr_eyebrow">Цены</p>
-          <h2 data-i18n="pr_title">Пакеты</h2>
-          <p class="lead" data-i18n="pr_lead">Внедрение оплачивается один раз, абонентская плата — ежемесячно.</p>
+          <p class="eyebrow reveal" data-i18n="pr_eyebrow">Тарифы</p>
+          <h2 class="reveal" data-i18n="pr_title">Тариф <em>под задачу</em></h2>
+          <p class="lead reveal" data-i18n="pr_lead">Точную стоимость назову после бесплатного разбора — она зависит от числа вопросов, каналов и интеграций.</p>
         </div>
-        <div class="seg" role="group" aria-label="Валюта">
+        <div class="seg reveal" role="group" aria-label="Валюта">
           <button type="button" data-cur="KZT" aria-pressed="true">₸ KZT</button>
           <button type="button" data-cur="RUB" aria-pressed="false">₽ RUB</button>
           <button type="button" data-cur="USD" aria-pressed="false">$ USD</button>
@@ -368,210 +551,151 @@
       </div>
 
       <div class="grid g3">
-        <div class="card plan">
+        <div class="card plan reveal">
           <h3>Старт</h3>
-          <div class="price"><span class="label" data-i18n="pr_setup">Внедрение</span><span class="amount" data-kzt="90000">90 000 ₸</span></div>
-          <div class="price"><span class="label" data-i18n="pr_monthly">Абонентская плата</span><span class="sub-amount"><span data-kzt="15000">15 000 ₸</span> <span data-i18n="pr_per_month">/ мес</span></span></div>
+          <p class="for" data-i18n="p1_for">Один бот в Telegram</p>
+          <div class="price-row"><span class="label" data-i18n="lbl_setup">Внедрение от</span><span class="big" data-kzt="270000">270 000 ₸</span></div>
+          <div class="price-row"><span class="label" data-i18n="lbl_support">Поддержка от</span><span class="small"><span data-kzt="45000">45 000 ₸</span> <span data-i18n="per_month">/ мес</span></span></div>
           <ul>
             <li data-i18n="p1_f1">Telegram-бот приёма заявок</li>
-            <li data-i18n="p1_f2">2 языка: казахский и русский</li>
+            <li data-i18n="p1_f2">Казахский и русский</li>
             <li data-i18n="p1_f3">До 20 частых вопросов</li>
             <li data-i18n="p1_f4">Заявки вам в Telegram и Google-таблицу</li>
           </ul>
-          <a class="btn btn-ghost" href="#contacts" data-i18n="pr_btn">Обсудить пакет</a>
+          <a class="btn btn-line" href="#contacts" data-i18n="pr_btn">Обсудить</a>
         </div>
 
-        <div class="card plan featured">
+        <div class="card plan featured reveal">
+          <span class="ribbon" data-i18n="ribbon">Рекомендую</span>
           <h3>Стандарт</h3>
-          <div class="price"><span class="label" data-i18n="pr_setup">Внедрение</span><span class="amount" data-kzt="180000">180 000 ₸</span></div>
-          <div class="price"><span class="label" data-i18n="pr_monthly">Абонентская плата</span><span class="sub-amount"><span data-kzt="35000">35 000 ₸</span> <span data-i18n="pr_per_month">/ мес</span></span></div>
+          <p class="for">WhatsApp + Telegram</p>
+          <div class="price-row"><span class="label" data-i18n="lbl_setup">Внедрение от</span><span class="big" data-kzt="540000">540 000 ₸</span></div>
+          <div class="price-row"><span class="label" data-i18n="lbl_support">Поддержка от</span><span class="small"><span data-kzt="105000">105 000 ₸</span> <span data-i18n="per_month">/ мес</span></span></div>
           <ul>
-            <li data-i18n="p2_f1">Всё из пакета «Старт»</li>
+            <li data-i18n="p2_f1">Всё из тарифа «Старт»</li>
             <li data-i18n="p2_f2">WhatsApp-бот</li>
             <li data-i18n="p2_f3">Передача диалога менеджеру</li>
-            <li data-i18n="p2_f4">Напоминания клиентам</li>
+            <li data-i18n="p2_f4">Напоминания клиентам о записи</li>
           </ul>
-          <a class="btn btn-primary" href="#contacts" data-i18n="pr_btn">Обсудить пакет</a>
+          <a class="btn btn-accent" href="#contacts" data-i18n="pr_btn">Обсудить</a>
         </div>
 
-        <div class="card plan">
+        <div class="card plan reveal">
           <h3 data-i18n="p3_name">Расширенный</h3>
-          <div class="price"><span class="label" data-i18n="pr_setup">Внедрение</span><span class="amount" data-kzt="350000">350 000 ₸</span></div>
-          <div class="price"><span class="label" data-i18n="pr_monthly">Абонентская плата</span><span class="sub-amount"><span data-kzt="70000">70 000 ₸</span> <span data-i18n="pr_per_month">/ мес</span></span></div>
+          <p class="for" data-i18n="p3_for">Боты + CRM и сайт</p>
+          <div class="price-row"><span class="label" data-i18n="lbl_setup">Внедрение от</span><span class="big" data-kzt="1050000">1 050 000 ₸</span></div>
+          <div class="price-row"><span class="label" data-i18n="lbl_support">Поддержка от</span><span class="small"><span data-kzt="210000">210 000 ₸</span> <span data-i18n="per_month">/ мес</span></span></div>
           <ul>
-            <li data-i18n="p3_f1">Всё из пакета «Стандарт»</li>
-            <li data-i18n="p3_f2">Интеграция с CRM (Bitrix24 / amoCRM) и сайтом</li>
+            <li data-i18n="p3_f1">Всё из тарифа «Стандарт»</li>
+            <li data-i18n="p3_f2">Интеграция с Bitrix24 или amoCRM и сайтом</li>
             <li data-i18n="p3_f3">Заявки из Instagram Direct</li>
             <li data-i18n="p3_f4">Отчёт по заявкам</li>
           </ul>
-          <a class="btn btn-ghost" href="#contacts" data-i18n="pr_btn">Обсудить пакет</a>
+          <a class="btn btn-line" href="#contacts" data-i18n="pr_btn">Обсудить</a>
         </div>
       </div>
-
-      <p class="price-note" data-i18n="pr_note1">Абонентская плата включает: обновление ответов бота (цены, акции), контроль работы, исправление ошибок, оплату серверов и ИИ-сервисов в пределах обычной нагрузки.</p>
+      <p class="price-note" data-i18n="pr_note1">Поддержка включает обновление ответов бота (цены, акции), контроль работы, исправление ошибок, оплату серверов и ИИ-сервисов в пределах обычной нагрузки.</p>
       <p class="price-note" data-i18n="pr_note2">Суммы в рублях и долларах пересчитаны ориентировочно по курсу Нацбанка РК на 7 декабря 2026 г. Итоговая сумма фиксируется в договоре.</p>
     </div>
   </section>
 
-  <!-- 5. Как работаю -->
-  <section id="process">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="proc_eyebrow">Как работаю</p>
-      <h2 data-i18n="proc_title">От первого сообщения до запуска</h2>
-      <p class="lead" data-i18n="proc_lead">Сначала вы видите бота в деле, и только потом принимаете решение.</p>
-      <ol class="steps">
-        <li><h3 data-i18n="st1_t">Знакомство</h3><p class="muted" data-i18n="st1_d">Вы пишете мне или я пишу вам. Коротко обсуждаем, где теряются клиенты.</p></li>
-        <li><h3 data-i18n="st2_t">Демо</h3><p class="muted" data-i18n="st2_d">Показываю бота на примере вашего бизнеса. Можно написать ему самим, как клиент.</p></li>
-        <li><h3 data-i18n="st3_t">Бриф</h3><p class="muted" data-i18n="st3_d">Собираем частые вопросы, цены, языки и куда отправлять заявки.</p></li>
-        <li><h3 data-i18n="st4_t">Предложение</h3><p class="muted" data-i18n="st4_d">Что получите, сроки и стоимость. Фиксируем договорённости письменно.</p></li>
-        <li><h3 data-i18n="st5_t">Тест</h3><p class="muted" data-i18n="st5_d">Отдаю бота вам на проверку на 2–3 дня, собираю правки.</p></li>
-        <li><h3 data-i18n="st6_t">Запуск и поддержка</h3><p class="muted" data-i18n="st6_d">Обучаю работе с ботом, первые 2 недели каждый день смотрю диалоги и правлю ответы.</p></li>
-      </ol>
-
-      <div class="grid g2 quality">
-        <div class="card">
-          <h3 data-i18n="q_t">Как проверяю качество</h3>
-          <ul class="clean muted">
-            <li data-i18n="q1">Задаю боту 50+ тестовых вопросов на казахском и русском, включая «неудобные» и с ошибками.</li>
-            <li data-i18n="q2">Проверяю, что заявка доходит до вас с полными данными.</li>
-            <li data-i18n="q3">Цены и сроки в ответах сверяю с вами.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3 data-i18n="n_t">Чего я не делаю</h3>
-          <ul class="clean muted">
-            <li data-i18n="n1">Не обещаю конкретные продажи. Обещаю систему, которая не теряет заявки.</li>
-            <li data-i18n="n2">Не делаю спам-рассылки и не покупаю базы номеров.</li>
-            <li data-i18n="n3">Не использую серые схемы обхода правил WhatsApp и Instagram.</li>
-            <li data-i18n="n4">Если проект сложнее моего уровня, говорю об этом честно.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Демо -->
-  <section id="demo">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="demo_eyebrow">Демо</p>
-      <h2 data-i18n="demo_title">Бот в работе</h2>
-      <p class="lead" data-i18n="demo_lead">Короткое видео и скриншоты демо-бота. Демо работает на тестовых данных.</p>
-      <div class="demo-grid">
-        <!-- ЗАМЕНИТЕ: положите видео рядом с index.html (например demo.mp4) и вставьте вместо блока ниже:
-             <video src="demo.mp4" controls playsinline style="border-radius:16px;width:100%"></video> -->
-        <div class="video-slot" data-i18n="demo_video">Здесь будет видео демо<br>(около 1 минуты)</div>
-
-        <div class="shots">
-          <!-- ЗАМЕНИТЕ: <img src="screen-1.jpg" alt="Скриншот" style="border-radius:16px"> -->
-          <div class="shot" data-i18n="demo_s1">Скриншот 1<br>Вопрос клиента</div>
-          <div class="shot" data-i18n="demo_s2">Скриншот 2<br>Ответ бота</div>
-          <div class="shot" data-i18n="demo_s3">Скриншот 3<br>Заявка у владельца</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Проекты -->
-  <section id="projects">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="prj_eyebrow">Проекты</p>
-      <h2 data-i18n="prj_title">Учебные и демо-проекты</h2>
-      <p class="lead" data-i18n="prj_lead">Честно: клиентских кейсов с результатами у меня пока нет, и выдумывать их я не буду. Ниже то, что я собрала сама во время обучения и для демонстрации.</p>
-      <div class="grid g2">
-        <div class="card">
-          <span class="tag" data-i18n="tag_study">Учебный проект</span>
-          <h3 data-i18n="prj1_t">Бот «ИИ-дайджест»</h3>
-          <p class="muted" data-i18n="prj1_d">Telegram-бот на Python и Gemini: читает публичные Telegram-каналы и присылает краткий дайджест.</p>
-        </div>
-        <div class="card">
-          <span class="tag" data-i18n="tag_demo">Демо-проект</span>
-          <h3 data-i18n="prj2_t">Бот приёма заявок для мебельного цеха</h3>
-          <p class="muted" data-i18n="prj2_d">Учебный Telegram-бот: отвечает на частые вопросы и собирает заявку. Использую его как демо для клиентов.</p>
-        </div>
-        <div class="card">
-          <span class="tag" data-i18n="tag_study">Учебный проект</span>
-          <h3>WhatsApp-бот</h3>
-          <p class="muted" data-i18n="prj3_d">Практика подключения бота к WhatsApp по учебному руководству.</p>
-        </div>
-        <div class="card">
-          <span class="tag" data-i18n="tag_concept">Демо-концепт</span>
-          <h3 data-i18n="prj4_t">Бот записи для салона красоты</h3>
-          <p class="muted" data-i18n="prj4_d">Концепт бота, который отвечает клиенткам на казахском и русском, предлагает свободное время и записывает на услугу.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Возражения -->
+  <!-- ===== 7. ВОПРОСЫ ===== -->
   <section id="faq">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="faq_eyebrow">Частые вопросы</p>
-      <h2 data-i18n="faq_title">Ответы на сомнения</h2>
-      <p class="lead" data-i18n="faq_lead">То, о чём обычно спрашивают владельцы перед запуском.</p>
-      <details>
-        <summary data-i18n="f1_q">Это, наверное, дорого?</summary>
-        <p data-i18n="f1_a">Давайте посчитаем вместе: сколько вам приносит один клиент и сколько заявок приходит вечером и в выходные. Если бот сохранит хотя бы несколько таких заявок, он начнёт окупаться. Можно начать с пакета «Старт» и добавить WhatsApp позже.</p>
-      </details>
-      <details>
-        <summary data-i18n="f2_q">Мне нужно подумать</summary>
-        <p data-i18n="f2_a">Конечно. Подскажите, что именно хотите обдумать: стоимость, сроки или будет ли бот правильно отвечать? Могу оставить демо-бота на несколько дней, чтобы вы задали ему вопросы как клиент.</p>
-      </details>
-      <details>
-        <summary data-i18n="f3_q">У нас уже есть менеджер</summary>
-        <p data-i18n="f3_a">Бот его не заменит, а разгрузит. Он ответит на повторяющиеся вопросы и соберёт заявки ночью, а утром менеджер получит готовый список с телефонами.</p>
-      </details>
-      <details>
-        <summary data-i18n="f4_q">Боюсь, что ИИ ошибётся</summary>
-        <p data-i18n="f4_a">Бот отвечает только по вашей базе: цены, сроки и адрес, которые мы утвердим вместе. Если вопрос сложный, он ничего не придумывает, а передаёт диалог живому человеку. Перед запуском тестирую 50+ вопросов.</p>
-      </details>
-      <details>
-        <summary data-i18n="f5_q">Я вас не знаю, как довериться?</summary>
-        <p data-i18n="f5_a">Понимаю. Поэтому сначала демо, где вы сами пишете боту. Договорённости фиксируем письменно, а запуск происходит только после того, как вы проверили бота и он вас устроил.</p>
-      </details>
-      <details>
-        <summary data-i18n="f6_q">Бот будет давать советы клиентам?</summary>
-        <p data-i18n="f6_a">Бот не даёт медицинских, юридических и финансовых консультаций. Такие вопросы он передаёт человеку.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- 9. Данные -->
-  <section id="data">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="data_eyebrow">Данные</p>
-      <h2 data-i18n="data_title">Как я работаю с данными</h2>
-      <p class="lead" data-i18n="data_lead">Ваши клиенты доверяют вам свои контакты. Я отношусь к этому бережно.</p>
-      <div class="grid g2">
-        <div class="card">
-          <h3 data-i18n="d1_t">Храню только нужное</h3>
-          <p class="muted" data-i18n="d1_d">Базу ответов бота и доступы к сервисам. Доступы храню в менеджере паролей.</p>
-        </div>
-        <div class="card">
-          <h3 data-i18n="d2_t">Заявки уходят вам</h3>
-          <p class="muted" data-i18n="d2_d">Заявки клиентов идут напрямую вам или в вашу CRM. У себя я их не собираю.</p>
-        </div>
-        <div class="card">
-          <h3 data-i18n="d3_t">Не загружаю в нейросети лишнее</h3>
-          <p class="muted" data-i18n="d3_d">Личные данные покупателей (телефоны, адреса, ИИН), договоры, финансовую отчётность и пароли.</p>
-        </div>
-        <div class="card">
-          <h3 data-i18n="d4_t">После окончания работы</h3>
-          <p class="muted" data-i18n="d4_d">Возвращаю все доступы и удаляю копии, если вы об этом попросите.</p>
-        </div>
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow reveal" data-i18n="faq_eyebrow">Вопросы</p>
+        <h2 class="reveal" data-i18n="faq_title">Частые <em>сомнения</em></h2>
+        <p class="muted reveal" data-i18n="faq_lead">Не нашли ответ? Напишите мне — отвечу лично.</p>
       </div>
-      <p class="muted" style="margin-top:20px"><span data-i18n="data_privacy">Политика конфиденциальности демо-бота:</span> <a href="privacy.html">privacy.html</a></p>
+      <div>
+        <details><summary><span data-i18n="f1_q">Что входит в бесплатный разбор?</span><span class="pm">+</span></summary><p data-i18n="f1_a">Я пишу в ваш WhatsApp или Instagram как обычный клиент, засекаю время ответа и смотрю, где разговор обрывается. Потом присылаю короткий разбор и показываю, как бот закрыл бы эти места. Это ни к чему не обязывает.</p></details>
+        <details><summary><span data-i18n="f2_q">Это дорого?</span><span class="pm">+</span></summary><p data-i18n="f2_a">Давайте посчитаем вместе: сколько приносит один клиент и сколько заявок приходит вечером и в выходные. Если бот сохранит хотя бы несколько таких заявок в месяц, он начнёт окупаться. Начать можно с одного мессенджера и расширить позже.</p></details>
+        <details><summary><span data-i18n="f3_q">Боюсь, что ИИ ошибётся</span><span class="pm">+</span></summary><p data-i18n="f3_a">Бот отвечает только по вашей базе: цены, сроки и адрес, которые мы утвердим вместе. Если вопрос сложный, он ничего не придумывает, а передаёт диалог живому человеку. Перед запуском тестирую 50+ вопросов.</p></details>
+        <details><summary><span data-i18n="f4_q">У нас уже есть менеджер</span><span class="pm">+</span></summary><p data-i18n="f4_a">Бот его не заменит, а разгрузит. Он ответит на повторяющиеся вопросы и соберёт заявки ночью, а утром менеджер получит готовый список с телефонами.</p></details>
+        <details><summary><span data-i18n="f5_q">Где хранятся данные моих клиентов?</span><span class="pm">+</span></summary><p data-i18n="f5_a">Заявки идут напрямую вам или в вашу CRM, у себя я их не собираю. Доступы к сервисам храню в менеджере паролей. Телефоны, адреса и ИИН клиентов, договоры и пароли в нейросети не загружаю. После окончания работы возвращаю доступы и удаляю копии по вашей просьбе.</p></details>
+        <details><summary><span data-i18n="f6_q">Я вас не знаю, как довериться?</span><span class="pm">+</span></summary><p data-i18n="f6_a">Поэтому первый шаг бесплатный: разбор и демо, где вы сами пишете боту. Договорённости фиксируем письменно, а запуск происходит только после того, как вы проверили бота и он вас устроил.</p></details>
+        <details><summary><span data-i18n="f7_q">Бот будет давать советы клиентам?</span><span class="pm">+</span></summary><p data-i18n="f7_a">Нет. Бот не даёт медицинских, юридических и финансовых консультаций, такие вопросы он передаёт человеку.</p></details>
+      </div>
     </div>
   </section>
 
-  <!-- 10. Контакты -->
-  <section id="contacts" class="contacts">
+  <!-- ===== 8. КОНТАКТЫ ===== -->
+  <section id="contacts" class="contact-section">
     <div class="wrap">
-      <p class="eyebrow" data-i18n="c_eyebrow">Контакты</p>
-      <h2 data-i18n="c_title">Покажу бота на примере вашего бизнеса</h2>
-      <p class="lead" data-i18n="c_lead">Напишите, чем занимаетесь, и я подготовлю демо. Быстрее всего отвечаю в Telegram.</p>
-      <div class="contact-links">
-        <a class="btn btn-primary" href="https://t.me/jolli_love" target="_blank" rel="noopener">Telegram</a>
-        <a class="btn btn-ghost" href="https://wa.me/77771884930" target="_blank" rel="noopener">WhatsApp</a>
+      <div class="contact-box reveal">
+        <p class="eyebrow" data-i18n="c_eyebrow">Бесплатный разбор</p>
+        <h2 data-i18n="c_title">Узнайте, сколько заявок <em>вы теряете</em> в переписке</h2>
+        <p class="muted" style="max-width:620px;margin:0" data-i18n="c_lead">Расскажите пару слов о бизнесе — сообщение откроется в WhatsApp или Telegram. Разбор бесплатный и ни к чему не обязывает.</p>
+
+        <div class="contact-grid">
+          <!-- Карточка специалиста -->
+          <div class="person">
+            <div class="person-top">
+              <!-- Фото: загрузите в репозиторий файл photo.jpg (квадрат, от 600×600 px) — он появится здесь сам -->
+              <img class="photo" src="photo.jpg" alt="Гульсезим" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+              <div class="photo-fallback" style="display:none">Г</div>
+              <div>
+                <h3>Гульсезим</h3>
+                <p class="role" data-i18n="role">Основатель QADAM · ИИ-боты для бизнеса</p>
+                <span class="online"><span class="live"></span><span data-i18n="online">На связи 24/7</span></span>
+              </div>
+            </div>
+            <p class="quote" data-i18n="quote">Пишите напрямую мне — без менеджеров и посредников.</p>
+            <div class="direct">
+              <a href="https://wa.me/77771884930" target="_blank" rel="noopener"><span class="ch">WhatsApp</span><span class="val">+7 777 188 49 30</span></a>
+              <a href="https://t.me/jolli_love" target="_blank" rel="noopener"><span class="ch">Telegram</span><span class="val">@jolli_love</span></a>
+            </div>
+            <p class="next-title" data-i18n="next_t">Что будет дальше</p>
+            <ol class="next">
+              <li data-i18n="next1">Отвечу и уточню пару деталей</li>
+              <li data-i18n="next2">Напишу вам как обычный клиент</li>
+              <li data-i18n="next3">Пришлю разбор и покажу, как это исправит бот</li>
+            </ol>
+          </div>
+
+          <!-- Мини-анкета -->
+          <div class="form" id="leadForm">
+            <h3 data-i18n="form_t">Заявка на разбор</h3>
+            <p class="hint" data-i18n="form_hint">30 секунд — и готовое сообщение откроется в мессенджере.</p>
+
+            <div class="field">
+              <span class="field-label" data-i18n="f_niche">Ваша ниша</span>
+              <div class="opts" data-group="niche">
+                <button type="button" class="opt" aria-pressed="false" data-i18n="n1">Салон красоты</button>
+                <button type="button" class="opt" aria-pressed="false" data-i18n="n2">Клиника</button>
+                <button type="button" class="opt" aria-pressed="false" data-i18n="n3">Автосервис</button>
+                <button type="button" class="opt" aria-pressed="false" data-i18n="n4">Мебель на заказ</button>
+                <button type="button" class="opt" aria-pressed="false" data-i18n="n5">Магазин</button>
+                <button type="button" class="opt" aria-pressed="false" data-i18n="n6">Другое</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" data-i18n="f_need">Что интересует</span>
+              <div class="opts" data-group="need" data-multi="true">
+                <button type="button" class="opt" aria-pressed="false" data-i18n="w1">Бот в WhatsApp</button>
+                <button type="button" class="opt" aria-pressed="false" data-i18n="w2">Бот в Telegram</button>
+                <button type="button" class="opt" aria-pressed="false" data-i18n="w3">Интеграция с CRM</button>
+                <button type="button" class="opt" aria-pressed="false" data-i18n="w4">Пока не знаю</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="fName" data-i18n="f_name">Ваше имя</label>
+              <input class="input" id="fName" type="text" autocomplete="given-name" data-i18n-ph="ph_name" placeholder="Например, Айгерим">
+            </div>
+            <div class="field">
+              <label class="field-label" for="fLink" data-i18n="f_link">Instagram или 2GIS бизнеса — необязательно</label>
+              <input class="input" id="fLink" type="text" data-i18n-ph="ph_link" placeholder="@salon или ссылка">
+            </div>
+
+            <div class="send">
+              <button type="button" class="btn btn-accent" id="sendWa" data-i18n="send_wa">Отправить в WhatsApp</button>
+              <button type="button" class="btn btn-line" id="sendTg" data-i18n="send_tg">Отправить в Telegram</button>
+            </div>
+            <p class="fine" data-i18n="fine">Сообщение отправляете вы сами — сайт ничего не сохраняет. <a href="privacy.html">Политика конфиденциальности</a></p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -580,190 +704,274 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 QADAM · Гульсезим</span>
-    <a href="privacy.html" data-i18n="footer_privacy">Политика конфиденциальности</a>
+    <span>© 2026 QADAM · <span data-i18n="footer_t">ИИ-боты для малого бизнеса Казахстана</span></span>
+    <span><a href="privacy.html" data-i18n="footer_privacy">Политика конфиденциальности</a></span>
   </div>
 </footer>
 
+<!-- Мобильная панель -->
+<div class="mbar" id="mbar">
+  <a class="btn btn-accent" href="#contacts" data-i18n="cta_short">Бесплатный разбор</a>
+  <a class="btn btn-line wa" href="https://wa.me/77771884930" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-  /* ===== Курс валют (тенге за 1 единицу). Обновляйте раз в месяц ===== */
+  document.documentElement.classList.add("js");
+
+  /* ===== Курс валют: тенге за 1 единицу. Обновляйте раз в месяц ===== */
   var RATES = { KZT: 1, RUB: 5.54, USD: 459.10 };   // Нацбанк РК, 07.12.2026
-  var SYMBOLS = { KZT: "₸", RUB: "₽", USD: "$" };
+  var WHATSAPP = "77771884930";
+  var TELEGRAM = "jolli_love";
 
   /* ===== Казахский перевод ===== */
   var KK = {
     page_title: "QADAM · Қазақстандағы шағын бизнеске арналған ЖИ-боттар",
-    nav_services: "Қызметтер", nav_pricing: "Бағалар", nav_process: "Қалай жұмыс істеймін",
-    nav_demo: "Демо", nav_projects: "Жобалар", nav_faq: "Сұрақтар", nav_contacts: "Байланыс",
+    nav_solution: "Шешім", nav_work: "Жұмыстар", nav_process: "Процесс", nav_pricing: "Тарифтер", nav_faq: "Сұрақтар",
+    cta_short: "Тегін талдау",
+    badge: "Гульсезим · 24/7 байланыстамын",
+    hero_title: "Клиент түнде жазды — <em>бот әлдеқашан жауап берді</em>",
+    hero_sub: "Қазақстандағы шағын бизнеске арналған WhatsApp пен Telegram-дағы ЖИ-боттар. Клиенттерге қазақ және орыс тілдерінде жауап береді, жазып алады және өтінімді бірден сізге жібереді.",
+    cta_main: "Тегін талдау алу", cta_how: "Бұл қалай жұмыс істейді",
+    offer_note: "WhatsApp-қа қарапайым клиент ретінде жазып, өтінімдер қай жерде жоғалатынын көрсетемін. Тегін және ешнәрсеге міндеттемейді.",
+    fact1: "Қазақ және орыс тілі", fact2: "WhatsApp және Telegram", fact3: "Өтінімдер Telegram-ға немесе CRM-ге",
+    chat_name: "Сұлулық салонының боты", chat_online: "желіде", chat_typing: "жазып жатыр…", chat_note: "диалог мысалы",
+    notify_title: "Жаңа өтінім · иесіне Telegram-ға", notify_body: "Айгерім · маникюр · ертең 12:00",
+    mq1: "Сұлулық салондары", mq2: "Клиникалар", mq3: "Автосервистер", mq4: "Тапсырыспен жиһаз", mq5: "Instagram-дүкендер", mq6: "Оқу орталықтары", mq7: "Google Кестелер",
 
-    hero_eyebrow: "Қазақстандағы шағын бизнеске арналған ЖИ-боттар",
-    hero_title: "Клиент жазды — оған бірден жауап берілді. Түнде де.",
-    hero_sub: "Мен Telegram мен WhatsApp-та ЖИ-боттар жасаймын. Олар клиенттеріңізге тәулік бойы қазақ және орыс тілдерінде жауап береді, өтінімді жинап, оны бірден сізге жібереді.",
-    btn_discuss: "Ботты талқылау", btn_demo: "Демоны көру",
-    pt_lang: "Қазақ және орыс тілдері", pt_msg: "Telegram және WhatsApp",
-    pt_crm: "Өтінімдер Telegram-ға, кестеге немесе CRM-ге",
-    chat_name: "Салон боты", chat_online: "желіде", chat_note: "Диалог осылай көрінуі мүмкін (мысал)",
+    sol_eyebrow: "Мәселе → шешім",
+    sol_title: "Өтінімдер жарнамада емес, <em>хат алмасуда</em> жоғалады",
+    pain1_t: "Жауап таңертең келді", pain1_d: "Клиент кешке жазды, ал таңертең бірінші жауап берген бәсекелеске жазылып қойды.",
+    pain2_t: "Бір сұрақтар қайта-қайта", pain2_d: "«Қанша тұрады?», «Ертең бос уақыт бар ма?» — иесі жұмыстың орнына осыған жауап береді.",
+    pain3_t: "Өтінімдер еш жерде көрінбейді", pain3_d: "Қанша адам жазғаны және олардың қаншасы клиент болғаны белгісіз.",
+    flow1: "Клиент WhatsApp не Telegram-ға жазады — күндіз, түнде, демалыста",
+    flow2: "ЖИ-бот прайсыңыз бойынша қазақ не орыс тілінде бірнеше секундта жауап береді",
+    flow3: "Аты мен телефоны бар өтінім сізге Telegram-ға немесе CRM-ге келеді",
+    srv_title: "Не енгіземін",
+    srv1_t: "Өтінім қабылдайтын ЖИ-бот", srv1_d: "Баға, мерзім және мекенжай туралы жиі сұрақтарға жауап беріп, атын, телефонын және сұранысын жинайды да, өтінімді бірден сізге жібереді.", srv1_c: "5–7 күн",
+    srv2_t: "WhatsApp-тағы ЖИ-жауаптар", srv2_d: "Қазақстанда клиенттердің көбі жазатын жерде. Ресми WhatsApp Business API арқылы, күрделі диалог адамға беріледі.", srv2_c: "7–10 күн",
+    srv3_tag: "CRM · сайт", srv3_t: "Интеграциялар", srv3_d: "Боттардан, сайттан және Instagram Direct-тен келген өтінімдер бір жерге жиналады: Bitrix24, amoCRM немесе Google-кесте.", srv3_c: "3–7 күн",
 
-    aud_eyebrow: "Кімге көмектесемін",
-    aud_title: "Клиенттері мессенджерге жазатын шағын бизнестерге",
-    aud_lead: "Әсіресе иесі өзі жауап беріп, өзі жұмыс істеп, әлеуметтік желілерді де өзі жүргізетін бизнестерге.",
-    aud1_t: "Қызмет көрсету бизнесі",
-    aud1_d: "Сұлулық салондары, клиникалар, автосервистер, оқу орталықтары. Жазылу мен келу туралы еске салу қажет.",
-    aud2_t: "Тапсырыспен жасалатын жиһаз бен тауарлар",
-    aud2_d: "Жиһаз цехтары, тоқыма, есіктер, перделер. Мәміле ұзаққа созылады, «қанша тұрады, қашан дайын болады» деген сұрақтар көп.",
-    aud3_t: "Шағын дүкендер",
-    aud3_d: "Instagram-дүкендер мен онлайн-сауда. Direct пен WhatsApp-тағы өтінімдер хат алмасу арасында жоғалып кетеді.",
-    pain1_t: "Өтінімдер жоғалады",
-    pain1_d: "Клиент кешке немесе демалыс күні жазды, жауап бірнеше сағаттан кейін келді. Осы уақытта ол бәсекелеске жазылып қойды.",
-    pain2_t: "Иесі бәрін өзі істейді",
-    pain2_d: "Бірнеше мессенджерде бір сұрақтарға қайта-қайта жауап береді, бизнесті дамытуға уақыт қалмайды.",
-    pain3_t: "Өтініштер тіркелмейді",
-    pain3_d: "Қанша адам жазғаны және олардың қаншасы клиент болғаны белгісіз.",
+    work_eyebrow: "Жұмыстар мен демо", work_title: "Айтпаймын, <em>көрсетемін</em>",
+    work_lead: "Жақында мұнда боттардың жұмыс видеолары пайда болады. Клиенттік кейстерім әзірге жоқ, сондықтан оқу және демо-жобаларымды ашық көрсетемін.",
+    video_t: "Демо видео жақында", video_d: "Бот клиентке жауап беріп, өтінімді иесіне жібереді",
+    tag_demo: "Демо-жоба", tag_concept: "Демо-концепт", tag_study: "Оқу жобасы",
+    pr1_t: "Жиһаз цехына арналған өтінім боты", pr1_d: "Telegram-бот жиі сұрақтарға жауап беріп, өтінім жинайды. Оны клиенттерге демо ретінде қолданамын.",
+    pr2_t: "Сұлулық салонына жазу боты", pr2_d: "Клиенттерге қазақ және орыс тілдерінде жауап беріп, бос уақыт ұсынады және қызметке жазады.",
+    pr3_t: "«ЖИ-дайджест» боты", pr3_d: "Python + Gemini: ашық Telegram-арналарды оқып, қысқа дайджест жібереді.",
+    pr4_d: "Ботты WhatsApp-қа қосу тәжірибесі.",
 
-    srv_eyebrow: "Қызметтер", srv_title: "Не істеймін", srv_lead: "Пакеттер мен бағалар келесі бөлімде.",
-    srv1_t: "Өтінім қабылдайтын ЖИ-бот",
-    srv1_d: "Баға, мерзім және мекенжай туралы жиі қойылатын сұрақтарға қазақ және орыс тілдерінде жауап береді. Атын, телефонын және сұранысын жинап, өтінімді бірден сізге жібереді.",
-    srv1_c1: "5–7 күн", srv1_c2: "Толық орнату + оқыту",
-    srv2_t: "WhatsApp-тағы ЖИ-жауаптар",
-    srv2_d: "Қазақстанда клиенттердің көбі жазатын жерде дәл сондай көмекші. Күрделі диалогты тірі адамға беруге болады.",
-    srv2_c1: "7–10 күн", srv2_c2: "Ресми WhatsApp Business API",
-    srv3_t: "Интеграциялар",
-    srv3_d: "Боттардан, сайттан және Instagram Direct-тен келген өтінімдер бір жерге жиналады: Bitrix24, amoCRM немесе Google-кесте.",
-    srv3_c1: "3–7 күн", srv3_c2: "Сіздің сервистеріңізге",
+    proc_eyebrow: "Қалай жұмыс істеймін", proc_title: "Талдаудан іске қосуға дейін — <em>4 қадам</em>",
+    proc_lead: "Алдымен клиенттерді қай жерде жоғалтатыныңызды көресіз және ботты өзіңіз сынайсыз. Шешімді кейін қабылдайсыз.",
+    st1_t: "Тегін талдау", st1_d: "Сізге клиент ретінде жазып, өтінімдер қай жерде жоғалатынын көрсетемін.",
+    st2_t: "Сіздің деректеріңіздегі демо", st2_d: "Ботты сіздің прайсыңыз бойынша жинаймын — оған клиент ретінде өзіңіз жазасыз.",
+    st3_t: "Іске қосу", st3_d: "Баптау, сізде 2–3 күн тест, түзетулер және оқыту.",
+    st4_t: "Қолдау", st4_d: "Алғашқы 2 апта күн сайын диалогтарды тексеріп, жауаптарды жақсартамын.",
+    g1_t: "50+ тест сұрағы", g1_d: "Іске қосуға дейін қазақ және орыс тілдерінде, «ыңғайсыз» сұрақтармен қоса.",
+    g2_t: "Бот ойдан шығармайды", g2_d: "Тек сіздің базаңыз бойынша жауап береді. Күрделі сұрақты адамға береді.",
+    g3_t: "Ресми WhatsApp API", g3_d: "Нөмірлерді бұғаттауға әкелетін сұр схемаларсыз.",
+    g4_t: "Клиент деректері сізде", g4_d: "Өтінімдер тікелей сізге немесе CRM-іңізге барады, мен оларды өзімде сақтамаймын.",
 
-    pr_eyebrow: "Бағалар", pr_title: "Пакеттер",
-    pr_lead: "Орнату бір рет төленеді, абоненттік төлем ай сайын төленеді.",
-    pr_setup: "Орнату", pr_monthly: "Абоненттік төлем", pr_per_month: "/ ай", pr_btn: "Пакетті талқылау",
-    p1_f1: "Өтінім қабылдайтын Telegram-бот", p1_f2: "2 тіл: қазақ және орыс",
-    p1_f3: "20-ға дейін жиі қойылатын сұрақ", p1_f4: "Өтінімдер сізге Telegram-ға және Google-кестеге",
-    p2_f1: "«Старт» пакетіндегінің бәрі", p2_f2: "WhatsApp-бот",
-    p2_f3: "Диалогты менеджерге беру", p2_f4: "Клиенттерге еске салу",
-    p3_name: "Кеңейтілген",
-    p3_f1: "«Стандарт» пакетіндегінің бәрі", p3_f2: "CRM (Bitrix24 / amoCRM) және сайтпен интеграция",
-    p3_f3: "Instagram Direct-тен өтінімдер", p3_f4: "Өтінімдер бойынша есеп",
-    pr_note1: "Абоненттік төлемге кіреді: бот жауаптарын жаңарту (бағалар, акциялар), жұмысын бақылау, қателерді түзету, қалыпты жүктеме шегінде серверлер мен ЖИ-сервистердің ақысы.",
+    pr_eyebrow: "Тарифтер", pr_title: "Міндетке <em>сай тариф</em>",
+    pr_lead: "Нақты құнын тегін талдаудан кейін айтамын — ол сұрақтар, арналар және интеграциялар санына байланысты.",
+    p1_for: "Telegram-дағы бір бот", p3_name: "Кеңейтілген", p3_for: "Боттар + CRM және сайт",
+    lbl_setup: "Орнату, бастапқы баға", lbl_support: "Қолдау, бастапқы баға", per_month: "/ ай",
+    p1_f1: "Өтінім қабылдайтын Telegram-бот", p1_f2: "Қазақ және орыс тілі", p1_f3: "20-ға дейін жиі сұрақ", p1_f4: "Өтінімдер сізге Telegram-ға және Google-кестеге",
+    ribbon: "Ұсынамын",
+    p2_f1: "«Старт» тарифіндегінің бәрі", p2_f2: "WhatsApp-бот", p2_f3: "Диалогты менеджерге беру", p2_f4: "Клиенттерге жазылу туралы еске салу",
+    p3_f1: "«Стандарт» тарифіндегінің бәрі", p3_f2: "Bitrix24 немесе amoCRM және сайтпен интеграция", p3_f3: "Instagram Direct-тен өтінімдер", p3_f4: "Өтінімдер бойынша есеп",
+    pr_btn: "Талқылау",
+    pr_note1: "Қолдауға кіреді: бот жауаптарын жаңарту (бағалар, акциялар), жұмысын бақылау, қателерді түзету, қалыпты жүктеме шегінде серверлер мен ЖИ-сервистердің ақысы.",
     pr_note2: "Рубль мен доллардағы сомалар ҚР Ұлттық банкінің 2026 жылғы 7 желтоқсандағы бағамы бойынша шамамен есептелген. Нақты сома шартта бекітіледі.",
 
-    proc_eyebrow: "Қалай жұмыс істеймін",
-    proc_title: "Алғашқы хабарламадан іске қосуға дейін",
-    proc_lead: "Алдымен ботты іс жүзінде көресіз, содан кейін ғана шешім қабылдайсыз.",
-    st1_t: "Танысу", st1_d: "Сіз маған жазасыз немесе мен сізге жазамын. Клиенттер қай жерде жоғалатынын қысқаша талқылаймыз.",
-    st2_t: "Демо", st2_d: "Ботты сіздің бизнесіңіздің мысалында көрсетемін. Оған клиент ретінде өзіңіз жазып көре аласыз.",
-    st3_t: "Бриф", st3_d: "Жиі қойылатын сұрақтарды, бағаларды, тілдерді және өтінімдерді қайда жіберу керегін жинаймыз.",
-    st4_t: "Ұсыныс", st4_d: "Не аласыз, мерзімі мен құны. Келісімдерді жазбаша бекітеміз.",
-    st5_t: "Тест", st5_d: "Ботты 2–3 күнге тексеруге беремін, түзетулерді жинаймын.",
-    st6_t: "Іске қосу және қолдау", st6_d: "Ботпен жұмыс істеуге үйретемін, алғашқы 2 апта күн сайын диалогтарды қарап, жауаптарды түзетемін.",
-    q_t: "Сапаны қалай тексеремін",
-    q1: "Ботқа қазақ және орыс тілдерінде 50+ тест сұрағын қоямын, оның ішінде «ыңғайсыз» және қатесі бар сұрақтар да бар.",
-    q2: "Өтінім сізге толық деректермен жететінін тексеремін.",
-    q3: "Жауаптардағы бағалар мен мерзімдерді сізбен салыстырамын.",
-    n_t: "Мен не істемеймін",
-    n1: "Нақты сатылымды уәде етпеймін. Өтінімдерді жоғалтпайтын жүйені уәде етемін.",
-    n2: "Спам-тарату жасамаймын және нөмірлер базасын сатып алмаймын.",
-    n3: "WhatsApp пен Instagram ережелерін айналып өтетін сұр схемаларды қолданбаймын.",
-    n4: "Жоба менің деңгейімнен күрделі болса, оны ашық айтамын.",
+    faq_eyebrow: "Сұрақтар", faq_title: "Жиі кездесетін <em>күдіктер</em>", faq_lead: "Жауап таппадыңыз ба? Маған жазыңыз — өзім жауап беремін.",
+    f1_q: "Тегін талдауға не кіреді?",
+    f1_a: "WhatsApp-қа немесе Instagram-ға қарапайым клиент ретінде жазып, жауап уақытын белгілеймін және әңгіме қай жерде үзілетінін қараймын. Содан кейін қысқа талдау жіберіп, бот бұл жерлерді қалай жабатынын көрсетемін. Ешнәрсеге міндеттемейді.",
+    f2_q: "Бұл қымбат емес пе?",
+    f2_a: "Бірге есептейік: бір клиент қанша табыс әкеледі және кешке, демалыс күндері қанша өтінім келеді. Бот айына осындай өтінімдердің бірнешеуін сақтап қалса, өзін ақтай бастайды. Бір мессенджерден бастап, кейін кеңейтуге болады.",
+    f3_q: "ЖИ қателеседі деп қорқамын",
+    f3_a: "Бот тек сіздің базаңыз бойынша жауап береді: бірге бекітетін бағалар, мерзімдер және мекенжай. Сұрақ күрделі болса, ештеңе ойдан шығармайды, диалогты тірі адамға береді. Іске қосар алдында 50+ сұрақпен тексеремін.",
+    f4_q: "Бізде менеджер бар",
+    f4_a: "Бот оны алмастырмайды, жүктемесін азайтады. Қайталанатын сұрақтарға жауап беріп, түнде өтінімдерді жинайды, ал таңертең менеджер телефондары бар дайын тізімді алады.",
+    f5_q: "Клиенттерімнің деректері қайда сақталады?",
+    f5_a: "Өтінімдер тікелей сізге немесе CRM-іңізге барады, өзімде жинамаймын. Сервистерге кіру деректерін құпиясөз менеджерінде сақтаймын. Клиенттердің телефондарын, мекенжайларын, ЖСН-ін, шарттарды және құпиясөздерді нейрожелілерге жүктемеймін. Жұмыс аяқталған соң кіру деректерін қайтарып, сұрауыңыз бойынша көшірмелерді жоямын.",
+    f6_q: "Сізді танымаймын, қалай сенемін?",
+    f6_a: "Сондықтан алғашқы қадам тегін: талдау және ботқа өзіңіз жазатын демо. Келісімдерді жазбаша бекітеміз, ал бот сіз оны тексеріп, ол сізге ұнағаннан кейін ғана іске қосылады.",
+    f7_q: "Бот клиенттерге кеңес бере ме?",
+    f7_a: "Жоқ. Бот медициналық, заңгерлік және қаржылық кеңес бермейді, мұндай сұрақтарды адамға береді.",
 
-    demo_eyebrow: "Демо", demo_title: "Бот жұмыста",
-    demo_lead: "Демо-боттың қысқа видеосы мен скриншоттары. Демо тест деректерімен жұмыс істейді.",
-    demo_video: "Мұнда демо видео болады<br>(шамамен 1 минут)",
-    demo_s1: "Скриншот 1<br>Клиенттің сұрағы", demo_s2: "Скриншот 2<br>Боттың жауабы", demo_s3: "Скриншот 3<br>Иесіне келген өтінім",
-
-    prj_eyebrow: "Жобалар", prj_title: "Оқу және демо-жобалар",
-    prj_lead: "Шынын айтсам: клиенттермен нәтижесі бар кейстерім әзірге жоқ, оларды ойдан шығармаймын. Төменде оқу барысында және көрсету үшін өзім жасаған жобалар.",
-    tag_study: "Оқу жобасы", tag_demo: "Демо-жоба", tag_concept: "Демо-концепт",
-    prj1_t: "«ЖИ-дайджест» боты",
-    prj1_d: "Python және Gemini негізіндегі Telegram-бот: ашық Telegram-арналарды оқып, қысқа дайджест жібереді.",
-    prj2_t: "Жиһаз цехына арналған өтінім қабылдау боты",
-    prj2_d: "Оқу Telegram-боты: жиі қойылатын сұрақтарға жауап беріп, өтінім жинайды. Оны клиенттерге демо ретінде қолданамын.",
-    prj3_d: "Оқу нұсқаулығы бойынша ботты WhatsApp-қа қосу тәжірибесі.",
-    prj4_t: "Сұлулық салонына жазу боты",
-    prj4_d: "Клиенттерге қазақ және орыс тілдерінде жауап беріп, бос уақыт ұсынатын және қызметке жазатын бот концепті.",
-
-    faq_eyebrow: "Жиі қойылатын сұрақтар", faq_title: "Күдіктерге жауаптар",
-    faq_lead: "Бизнес иелері іске қосар алдында әдетте сұрайтын нәрселер.",
-    f1_q: "Бұл қымбат шығар?",
-    f1_a: "Бірге есептеп көрейік: бір клиент сізге қанша табыс әкеледі және кешке, демалыс күндері қанша өтінім келеді. Бот осындай өтінімдердің бірнешеуін сақтап қалса, өзін ақтай бастайды. «Старт» пакетінен бастап, WhatsApp-ты кейін қосуға болады.",
-    f2_q: "Ойланып көруім керек",
-    f2_a: "Әрине. Нақты нені ойланғыңыз келеді: құнын, мерзімін бе, әлде бот дұрыс жауап бере ме, соны ма? Клиент ретінде сұрақ қойып көруіңіз үшін демо-ботты бірнеше күнге қалдыра аламын.",
-    f3_q: "Бізде менеджер бар",
-    f3_a: "Бот оны алмастырмайды, жүктемесін азайтады. Қайталанатын сұрақтарға жауап беріп, түнде өтінімдерді жинайды, ал таңертең менеджер телефондары бар дайын тізімді алады.",
-    f4_q: "ЖИ қателеседі деп қорқамын",
-    f4_a: "Бот тек сіздің базаңыз бойынша жауап береді: бірге бекітетін бағалар, мерзімдер және мекенжай. Сұрақ күрделі болса, ештеңе ойдан шығармайды, диалогты тірі адамға береді. Іске қосар алдында 50+ сұрақпен тексеремін.",
-    f5_q: "Сізді танымаймын, қалай сенемін?",
-    f5_a: "Түсінемін. Сондықтан алдымен демо: ботқа өзіңіз жазып көресіз. Келісімдерді жазбаша бекітеміз, ал бот сіз оны тексеріп, ол сізге ұнағаннан кейін ғана іске қосылады.",
-    f6_q: "Бот клиенттерге кеңес бере ме?",
-    f6_a: "Бот медициналық, заңгерлік және қаржылық кеңес бермейді. Мұндай сұрақтарды адамға береді.",
-
-    data_eyebrow: "Деректер", data_title: "Деректермен қалай жұмыс істеймін",
-    data_lead: "Клиенттеріңіз байланыс деректерін сізге сеніп тапсырады. Мен оған мұқият қараймын.",
-    d1_t: "Тек қажеттісін сақтаймын", d1_d: "Бот жауаптарының базасын және сервистерге кіру деректерін. Кіру деректерін құпиясөз менеджерінде сақтаймын.",
-    d2_t: "Өтінімдер сізге барады", d2_d: "Клиенттердің өтінімдері тікелей сізге немесе CRM-іңізге барады. Өзімде оларды жинамаймын.",
-    d3_t: "Нейрожелілерге артық дерек жүктемеймін", d3_d: "Сатып алушылардың жеке деректерін (телефон, мекенжай, ЖСН), шарттарды, қаржылық есептілікті және құпиясөздерді.",
-    d4_t: "Жұмыс аяқталғаннан кейін", d4_d: "Барлық кіру деректерін қайтарып беремін және сіз сұрасаңыз, көшірмелерді жоямын.",
-    data_privacy: "Демо-боттың құпиялық саясаты:",
-
-    c_eyebrow: "Байланыс", c_title: "Ботты сіздің бизнесіңіздің мысалында көрсетемін",
-    c_lead: "Немен айналысатыныңызды жазыңыз, мен демо дайындаймын. Telegram-да бәрінен тез жауап беремін.",
-    footer_privacy: "Құпиялық саясаты"
+    c_eyebrow: "Тегін талдау", c_title: "Хат алмасуда қанша өтінім <em>жоғалтатыныңызды</em> біліңіз",
+    c_lead: "Бизнесіңіз туралы бірер сөз жазыңыз — хабарлама WhatsApp немесе Telegram-да ашылады. Талдау тегін және ешнәрсеге міндеттемейді.",
+    role: "QADAM негізін қалаушы · бизнеске арналған ЖИ-боттар", online: "24/7 байланыстамын",
+    quote: "Маған тікелей жазыңыз — менеджерлер мен делдалдарсыз.",
+    next_t: "Әрі қарай не болады", next1: "Жауап беріп, бірер мәліметті нақтылаймын", next2: "Сізге қарапайым клиент ретінде жазамын", next3: "Талдауды жіберіп, бот мұны қалай түзететінін көрсетемін",
+    form_t: "Талдауға өтінім", form_hint: "30 секунд — және дайын хабарлама мессенджерде ашылады.",
+    f_niche: "Саласыңыз", n1: "Сұлулық салоны", n2: "Клиника", n3: "Автосервис", n4: "Тапсырыспен жиһаз", n5: "Дүкен", n6: "Басқа",
+    f_need: "Не қызықтырады", w1: "WhatsApp-бот", w2: "Telegram-бот", w3: "CRM-мен интеграция", w4: "Әзірге білмеймін",
+    f_name: "Атыңыз", ph_name: "Мысалы, Айгерім",
+    f_link: "Бизнестің Instagram не 2GIS сілтемесі — міндетті емес", ph_link: "@salon немесе сілтеме",
+    send_wa: "WhatsApp-қа жіберу", send_tg: "Telegram-ға жіберу",
+    fine: "Хабарламаны өзіңіз жібересіз — сайт ештеңе сақтамайды. <a href=\"privacy.html\">Құпиялық саясаты</a>",
+    footer_t: "Қазақстандағы шағын бизнеске арналған ЖИ-боттар", footer_privacy: "Құпиялық саясаты",
+    toast_tg: "Мәтін көшірілді — оны Telegram чатына қойыңыз",
+    msg_hello: "Сәлеметсіз бе, Гульсезим!", msg_name: "Менің атым {v}.", msg_niche: "Бизнесім: {v}.", msg_need: "Қызықтырады: {v}.",
+    msg_link: "Біздің парақша: {v}", msg_end: "Хат алмасуды тегін талдап беруіңізді қалаймын."
+  };
+  var RU_EXTRA = {
+    chat_typing: "печатает…",
+    toast_tg: "Текст скопирован — вставьте его в чат Telegram",
+    msg_hello: "Здравствуйте, Гульсезим!", msg_name: "Меня зовут {v}.", msg_niche: "Мой бизнес: {v}.", msg_need: "Интересует: {v}.",
+    msg_link: "Наша страница: {v}", msg_end: "Хочу бесплатный разбор переписки."
   };
 
   var root = document.documentElement;
   var nodes = document.querySelectorAll("[data-i18n]");
-  var RU = {};
-  nodes.forEach(function (el) { RU[el.dataset.i18n] = el.innerHTML; });
+  var phNodes = document.querySelectorAll("[data-i18n-ph]");
+  var RU = Object.assign({}, RU_EXTRA);
+  nodes.forEach(function (el) { if (!(el.dataset.i18n in RU)) RU[el.dataset.i18n] = el.innerHTML; });
+  phNodes.forEach(function (el) { RU[el.dataset.i18nPh] = el.placeholder; });
   RU.page_title = document.title;
+  var lang = "ru";
 
+  function t(key) { var d = lang === "kk" ? KK : RU; return d[key] !== undefined ? d[key] : RU[key]; }
   function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
-  function setLang(lang) {
-    var dict = lang === "kk" ? KK : RU;
-    nodes.forEach(function (el) {
-      var t = dict[el.dataset.i18n];
-      if (t !== undefined) el.innerHTML = t;
-    });
-    document.title = dict.page_title;
-    root.lang = lang === "kk" ? "kk" : "ru";
-    document.querySelectorAll("[data-lang]").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
-    });
-    save("lang", lang);
+  function setLang(l) {
+    lang = l;
+    nodes.forEach(function (el) { el.innerHTML = t(el.dataset.i18n); });
+    phNodes.forEach(function (el) { el.placeholder = t(el.dataset.i18nPh); });
+    document.title = t("page_title");
+    root.lang = l === "kk" ? "kk" : "ru";
+    document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
+    save("lang", l);
   }
 
+  /* ===== Валюта ===== */
   function formatPrice(kzt, cur) {
     var v = kzt / RATES[cur];
     if (cur === "RUB") v = Math.round(v / 100) * 100;
     else if (cur === "USD") v = v >= 100 ? Math.round(v / 5) * 5 : Math.round(v);
     var num = new Intl.NumberFormat("ru-RU").format(v);
-    return cur === "USD" ? "$" + num : num + " " + SYMBOLS[cur];
+    return cur === "USD" ? "$" + num : num + (cur === "RUB" ? " ₽" : " ₸");
   }
-
   function setCur(cur) {
-    document.querySelectorAll("[data-kzt]").forEach(function (el) {
-      el.textContent = formatPrice(Number(el.dataset.kzt), cur);
-    });
-    document.querySelectorAll("[data-cur]").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.dataset.cur === cur ? "true" : "false");
-    });
+    document.querySelectorAll("[data-kzt]").forEach(function (el) { el.textContent = formatPrice(Number(el.dataset.kzt), cur); });
+    document.querySelectorAll("[data-cur]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.cur === cur)); });
     save("cur", cur);
   }
 
-  document.querySelectorAll("[data-lang]").forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.dataset.lang); });
-  });
-  document.querySelectorAll("[data-cur]").forEach(function (b) {
-    b.addEventListener("click", function () { setCur(b.dataset.cur); });
-  });
+  document.querySelectorAll("[data-lang]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
+  document.querySelectorAll("[data-cur]").forEach(function (b) { b.addEventListener("click", function () { setCur(b.dataset.cur); }); });
 
-  // Тема
+  /* ===== Тема (по умолчанию тёмная) ===== */
   var savedTheme = load("theme");
-  if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  if (savedTheme === "light" || savedTheme === "dark") root.setAttribute("data-theme", savedTheme);
   document.getElementById("themeBtn").addEventListener("click", function () {
-    var current = root.getAttribute("data-theme") ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    var next = current === "dark" ? "light" : "dark";
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
     save("theme", next);
+  });
+
+  /* ===== Шапка и мобильная панель при прокрутке ===== */
+  var bar = document.getElementById("top-bar"), mbar = document.getElementById("mbar");
+  var contacts = document.getElementById("contacts");
+  function onScroll() {
+    var y = window.scrollY;
+    bar.classList.toggle("scrolled", y > 20);
+    var cTop = contacts.getBoundingClientRect().top;
+    mbar.classList.toggle("show", y > 500 && cTop > window.innerHeight * 0.6);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* ===== Появление блоков ===== */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var sibs = Array.prototype.indexOf.call(e.target.parentNode.children, e.target);
+          e.target.style.transitionDelay = Math.min(sibs, 4) * 70 + "ms";
+          e.target.classList.add("in"); io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else { reveals.forEach(function (el) { el.classList.add("in"); }); }
+
+  /* ===== Анимация чата ===== */
+  var seq = Array.prototype.slice.call(document.getElementById("chatSeq").children);
+  var status = document.getElementById("chatStatus");
+  var notify = document.getElementById("notify");
+  function playChat() {
+    seq.forEach(function (el) { el.classList.remove("shown"); });
+    notify.classList.remove("show");
+    var time = 600;
+    seq.forEach(function (el, i) {
+      var isTyping = el.classList.contains("typing");
+      setTimeout(function () {
+        if (i > 0 && seq[i - 1].classList.contains("typing")) seq[i - 1].classList.remove("shown");
+        el.classList.add("shown");
+        status.textContent = isTyping ? t("chat_typing") : t("chat_online");
+      }, time);
+      time += isTyping ? 1300 : 1100;
+    });
+    setTimeout(function () { notify.classList.add("show"); }, time + 200);
+    setTimeout(playChat, time + 6500);
+  }
+  if (reduce) {
+    seq.forEach(function (el) { if (!el.classList.contains("typing")) el.classList.add("shown"); });
+    notify.classList.add("show");
+  } else { playChat(); }
+
+  /* ===== Мини-анкета → мессенджер ===== */
+  document.querySelectorAll(".opts").forEach(function (group) {
+    var multi = group.dataset.multi === "true";
+    group.addEventListener("click", function (e) {
+      var btn = e.target.closest(".opt"); if (!btn) return;
+      var on = btn.getAttribute("aria-pressed") === "true";
+      if (!multi) group.querySelectorAll(".opt").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", String(!on));
+    });
+  });
+  function picked(name) {
+    return Array.prototype.map.call(
+      document.querySelectorAll('[data-group="' + name + '"] .opt[aria-pressed="true"]'),
+      function (b) { return b.textContent.trim(); }
+    ).join(", ");
+  }
+  function buildMessage() {
+    var name = document.getElementById("fName").value.trim();
+    var link = document.getElementById("fLink").value.trim();
+    var niche = picked("niche"), need = picked("need");
+    var lines = [t("msg_hello")];
+    if (name) lines.push(t("msg_name").replace("{v}", name));
+    if (niche) lines.push(t("msg_niche").replace("{v}", niche));
+    if (need) lines.push(t("msg_need").replace("{v}", need));
+    if (link) lines.push(t("msg_link").replace("{v}", link));
+    lines.push(t("msg_end"));
+    return lines.join("\n");
+  }
+  function toast(text) {
+    var el = document.getElementById("toast");
+    el.textContent = text; el.classList.add("show");
+    setTimeout(function () { el.classList.remove("show"); }, 4200);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).catch(function () {}); return; }
+    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  document.getElementById("sendWa").addEventListener("click", function () {
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(buildMessage()), "_blank", "noopener");
+  });
+  document.getElementById("sendTg").addEventListener("click", function () {
+    copyText(buildMessage());
+    toast(t("toast_tg"));
+    window.open("https://t.me/" + TELEGRAM, "_blank", "noopener");
   });
 
   setLang(load("lang") === "kk" ? "kk" : "ru");
